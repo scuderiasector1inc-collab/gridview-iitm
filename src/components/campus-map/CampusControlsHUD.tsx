@@ -1,0 +1,177 @@
+import { Bus, Eye, Layers, Map as MapIcon, Navigation, RotateCcw, Tag } from 'lucide-react';
+import type { LabelMode, ViewMode } from './types';
+
+interface CampusControlsHUDProps {
+  title: string;
+  viewMode: ViewMode;
+  labelMode: LabelMode;
+  labeledCount: number;
+  navigatorOpen: boolean;
+  hasActiveRoute: boolean;
+  transitOpen: boolean;
+  transitCount: number;
+  onChangeViewMode: (mode: ViewMode) => void;
+  onChangeLabelMode: (mode: LabelMode) => void;
+  onToggleNavigator: () => void;
+  onToggleTransit: () => void;
+  onResetCamera: () => void;
+}
+
+/**
+ * Sleek dark-themed floating HUD containing the campus badge,
+ * bottom-center Aerial / Street View toggle, explicit Names ON/OFF toggle
+ * (with Major / All detail switcher), Navigate button, Public Transport toggle, and Reset action.
+ */
+export function CampusControlsHUD({
+  title,
+  viewMode,
+  labelMode,
+  labeledCount,
+  navigatorOpen,
+  hasActiveRoute,
+  transitOpen,
+  transitCount,
+  onChangeViewMode,
+  onChangeLabelMode,
+  onToggleNavigator,
+  onToggleTransit,
+  onResetCamera,
+}: CampusControlsHUDProps) {
+  const namesOn = labelMode !== 'off';
+
+  return (
+    <>
+      {/* Top-left compact title badge */}
+      <div className="pointer-events-none fixed left-4 top-4 z-20 flex max-w-[calc(100vw-16.5rem)] items-center gap-2.5 sm:max-w-sm">
+        <div className="pointer-events-auto flex min-w-0 items-center gap-2.5 rounded-xl border border-slate-700/60 bg-slate-900/80 px-3 py-2 shadow-lg shadow-slate-950/50 backdrop-blur-md sm:px-3.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 ring-1 ring-sky-400/30">
+            <MapIcon className="h-4 w-4" />
+          </div>
+          <div className="min-w-0 leading-tight">
+            <h1 className="truncate text-xs font-bold uppercase tracking-[0.12em] text-slate-100">
+              {title}
+            </h1>
+            <p className="truncate text-[11px] font-medium text-slate-400">
+              {viewMode === 'aerial' ? 'Aerial Drop-Map View' : 'Street Level · 2.2m'}
+              {labeledCount > 0 ? ` · ${labeledCount} places` : ''}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom-center floating View Mode + Names Toggle + Navigate pill */}
+      <div className="pointer-events-none fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 px-2">
+        <div className="pointer-events-auto flex items-center gap-1 rounded-2xl border border-slate-700/60 bg-slate-900/88 p-1.5 shadow-2xl shadow-slate-950/60 backdrop-blur-md">
+          <button
+            type="button"
+            onClick={() => onChangeViewMode('aerial')}
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+              viewMode === 'aerial'
+                ? 'bg-sky-500 text-slate-950 shadow-sm shadow-sky-400/30'
+                : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+            }`}
+          >
+            <Layers className="h-3.5 w-3.5 shrink-0" />
+            <span>Aerial</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeViewMode('street')}
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+              viewMode === 'street'
+                ? 'bg-sky-500 text-slate-950 shadow-sm shadow-sky-400/30'
+                : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+            }`}
+          >
+            <Eye className="h-3.5 w-3.5 shrink-0" />
+            <span>Street</span>
+          </button>
+
+          <div className="mx-0.5 h-5 w-px bg-slate-700/70" />
+
+          {/* Clear, unmistakable Building Names ON / OFF toggle */}
+          <button
+            type="button"
+            onClick={() => onChangeLabelMode(namesOn ? 'off' : 'major')}
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+              namesOn
+                ? 'bg-slate-800 text-sky-300 ring-1 ring-sky-400/40 hover:bg-slate-700'
+                : 'text-slate-400 hover:bg-slate-800/80 hover:text-slate-200'
+            }`}
+          >
+            <Tag className="h-3.5 w-3.5 shrink-0" />
+            <span>Names: {namesOn ? 'ON' : 'OFF'}</span>
+          </button>
+
+          {/* Optional Major / All switch when labels are ON */}
+          {namesOn && (
+            <button
+              type="button"
+              onClick={() => onChangeLabelMode(labelMode === 'major' ? 'all' : 'major')}
+              title="Switch between curated major landmarks and all building names"
+              className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border border-slate-700/70 bg-slate-950/60 px-2.5 py-2 text-[11px] font-semibold text-slate-300 transition-colors hover:border-sky-400/40 hover:text-white sm:flex cursor-pointer"
+            >
+              {labelMode === 'major' ? 'Major' : 'All'}
+            </button>
+          )}
+
+          <div className="mx-0.5 h-5 w-px bg-slate-700/70" />
+
+          {/* Campus Navigator trigger */}
+          <button
+            type="button"
+            onClick={onToggleNavigator}
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+              navigatorOpen || hasActiveRoute
+                ? 'bg-emerald-500 text-slate-950 shadow-sm shadow-emerald-400/30'
+                : 'text-emerald-300 hover:bg-emerald-500/15 hover:text-emerald-200'
+            }`}
+          >
+            <Navigation className="h-3.5 w-3.5 shrink-0" />
+            <span>Navigate</span>
+          </button>
+
+          {/* Live Public Transport (buses & e-carts) trigger */}
+          <button
+            type="button"
+            onClick={onToggleTransit}
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+              transitOpen
+                ? 'bg-amber-500 text-slate-950 shadow-sm shadow-amber-400/30'
+                : 'text-amber-300 hover:bg-amber-500/15 hover:text-amber-200'
+            }`}
+          >
+            <Bus className="h-3.5 w-3.5 shrink-0" />
+            <span>Buses</span>
+            {transitCount > 0 && (
+              <span
+                className={`rounded px-1 py-0.5 text-[10px] font-bold tabular-nums leading-none ${
+                  transitOpen ? 'bg-slate-950/20 text-slate-950' : 'bg-amber-500/20 text-amber-300'
+                }`}
+              >
+                {transitCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onResetCamera}
+            title="Reset camera overview"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-400 transition-all hover:bg-slate-800/80 hover:text-white cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        {/* Minimal contextual control hint */}
+        <div className="hidden whitespace-nowrap rounded-full border border-slate-800/80 bg-slate-950/65 px-3.5 py-1 text-[10px] font-medium tracking-wide text-slate-400 backdrop-blur-sm md:block">
+          {viewMode === 'aerial'
+            ? 'Drag to orbit · Right-drag to pan · Scroll to zoom · Click building to inspect or navigate'
+            : 'Click ground/road to glide · Drag to look · WASD / Arrows to walk · Shift to sprint'}
+        </div>
+      </div>
+    </>
+  );
+}

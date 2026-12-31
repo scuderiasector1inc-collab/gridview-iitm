@@ -1,0 +1,2284 @@
+{
+  "Vana_Vani_School": {
+    "id": "relation/5295902",
+    "name": "Vana Vani School",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Sharavathi": {
+    "id": "relation/5295903",
+    "name": "Sharavathi",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "relation_19966604": {
+    "id": "relation/19966604",
+    "name": "relation_19966604",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Pampa": {
+    "id": "relation/19968582",
+    "name": "Pampa",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Mahanadi": {
+    "id": "relation/19968583",
+    "name": "Mahanadi",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Tamiraparani": {
+    "id": "relation/19968584",
+    "name": "Tamiraparani",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Sindhu": {
+    "id": "relation/19968585",
+    "name": "Sindhu",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Ganga": {
+    "id": "relation/19968586",
+    "name": "Ganga",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Mandakini": {
+    "id": "relation/19968587",
+    "name": "Mandakini",
+    "category": "hostel",
+    "height": 31.5,
+    "levels": "9"
+  },
+  "Narmada": {
+    "id": "relation/19968588",
+    "name": "Narmada",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Godavari": {
+    "id": "relation/19968589",
+    "name": "Godavari",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Tapti": {
+    "id": "relation/19968590",
+    "name": "Tapti",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Tunga": {
+    "id": "relation/19968591",
+    "name": "Tunga",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Bhadra": {
+    "id": "relation/19968592",
+    "name": "Bhadra",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Jamuna": {
+    "id": "relation/19968649",
+    "name": "Jamuna",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": "4"
+  },
+  "Alaknanda": {
+    "id": "relation/19968650",
+    "name": "Alaknanda",
+    "category": "hostel",
+    "height": 17.5,
+    "levels": "5"
+  },
+  "Saraswathi": {
+    "id": "relation/19968651",
+    "name": "Saraswathi",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Brahmaputra": {
+    "id": "relation/19968652",
+    "name": "Brahmaputra",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Himalaya_Mess": {
+    "id": "relation/19968668",
+    "name": "Himalaya Mess",
+    "category": "building",
+    "height": 12.0,
+    "levels": "3"
+  },
+  "Sabarmathi": {
+    "id": "relation/19969863",
+    "name": "Sabarmathi",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "New_Academic_Complex_1": {
+    "id": "relation/19970186",
+    "name": "New Academic Complex 1",
+    "category": "academic",
+    "height": 33.0,
+    "levels": "7"
+  },
+  "Cauvery": {
+    "id": "relation/19971480",
+    "name": "Cauvery",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Krishna": {
+    "id": "relation/19971482",
+    "name": "Krishna",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "IC_SR_Building": {
+    "id": "way/27768531",
+    "name": "IC&SR Building",
+    "category": "academic",
+    "height": 17.5,
+    "levels": "5"
+  },
+  "Secondary_Block": {
+    "id": "way/27768546",
+    "name": "Secondary Block",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Department_of_Managament_Studies__DoMs": {
+    "id": "way/27768553",
+    "name": "Department of Managament Studies (DoMs)",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Central_Workshop": {
+    "id": "way/27768757",
+    "name": "Central Workshop",
+    "category": "academic",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "way_30026138": {
+    "id": "way/30026138",
+    "name": "way_30026138",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_30026140": {
+    "id": "way/30026140",
+    "name": "way_30026140",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Metal_forming": {
+    "id": "way/30026987",
+    "name": "Metal forming",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "IITM_Hospital": {
+    "id": "way/30026990",
+    "name": "IITM Hospital",
+    "category": "building",
+    "height": 12.0,
+    "levels": null
+  },
+  "Kendriya_Vidyalaya_Sangathan_Chennai_Region": {
+    "id": "way/30029198",
+    "name": "Kendriya Vidyalaya Sangathan Chennai Region",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Administration_Building": {
+    "id": "way/30029289",
+    "name": "Administration Building",
+    "category": "academic",
+    "height": 24.5,
+    "levels": "7"
+  },
+  "E-1": {
+    "id": "way/30036618",
+    "name": "E-1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "India_Post_-_IITM_Branch": {
+    "id": "way/30036619",
+    "name": "India Post - IITM Branch",
+    "category": "building",
+    "height": 7.0,
+    "levels": "2"
+  },
+  "State_Bank_of_India": {
+    "id": "way/30036620",
+    "name": "State Bank of India",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Bose-Einstein_Guest_House": {
+    "id": "way/30036622",
+    "name": "Bose-Einstein Guest House",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Vindhya_Mess": {
+    "id": "way/30036682",
+    "name": "Vindhya Mess",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Students_Activity_Centre__SAC": {
+    "id": "way/30037051",
+    "name": "Students Activity Centre (SAC)",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Hostel_Management_Office": {
+    "id": "way/30038501",
+    "name": "Hostel Management Office",
+    "category": "building",
+    "height": 7.0,
+    "levels": "2"
+  },
+  "Sarayu": {
+    "id": "way/30038502",
+    "name": "Sarayu",
+    "category": "hostel",
+    "height": 14.0,
+    "levels": null
+  },
+  "Department_of_Electrical___Electronics": {
+    "id": "way/30038504",
+    "name": "Department of Electrical & Electronics",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Structutural_Engineering_Lab": {
+    "id": "way/30038507",
+    "name": "Structutural Engineering Lab",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "New_Academic_Complex_2": {
+    "id": "way/30038509",
+    "name": "New Academic Complex 2",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Sophisticated_Analytical_Instruments_Facility": {
+    "id": "way/30038510",
+    "name": "Sophisticated Analytical Instruments Facility",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Department_of_Chemistry": {
+    "id": "way/30038512",
+    "name": "Department of Chemistry",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Aerospace_engineering": {
+    "id": "way/30038514",
+    "name": "Aerospace engineering",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Department_of_Ocean_Engineering": {
+    "id": "way/30038515",
+    "name": "Department of Ocean Engineering",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Machine_Design_Lab": {
+    "id": "way/30038516",
+    "name": "Machine Design Lab",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "CFD_Center": {
+    "id": "way/30038518",
+    "name": "CFD Center",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Department_of_Engineering_Design": {
+    "id": "way/30038520",
+    "name": "Department of Engineering Design",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Taramani_Guest_House": {
+    "id": "way/30038525",
+    "name": "Taramani Guest House",
+    "category": "building",
+    "height": 14.0,
+    "levels": "4"
+  },
+  "Sports_Complex": {
+    "id": "way/220264885",
+    "name": "Sports Complex",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Department_of_Biotechnology": {
+    "id": "way/220320701",
+    "name": "Department of Biotechnology",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Internal_Combustion__IC__Engines_Laboratory": {
+    "id": "way/283551579",
+    "name": "Internal Combustion (IC) Engines Laboratory",
+    "category": "academic",
+    "height": 7.0,
+    "levels": "2"
+  },
+  "Heat_Transfer_and_Thermal_Power__HTTP__Lab": {
+    "id": "way/283552007",
+    "name": "Heat Transfer and Thermal Power (HTTP) Lab",
+    "category": "academic",
+    "height": 7.0,
+    "levels": "2"
+  },
+  "Primary_Block": {
+    "id": "way/321150502",
+    "name": "Primary Block",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "GATE_Office": {
+    "id": "way/333396432",
+    "name": "GATE Office",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "C3_4": {
+    "id": "way/354512867",
+    "name": "C3&4",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "F3": {
+    "id": "way/354512868",
+    "name": "F3",
+    "category": "building",
+    "height": 10.5,
+    "levels": "3"
+  },
+  "C7_8": {
+    "id": "way/354512869",
+    "name": "C7&8",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C17_18": {
+    "id": "way/354512870",
+    "name": "C17&18",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Community_Hall": {
+    "id": "way/354512872",
+    "name": "Community Hall",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "C1-3": {
+    "id": "way/354512873",
+    "name": "C1-3",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C2_02": {
+    "id": "way/354512874",
+    "name": "C2 02",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-10": {
+    "id": "way/354512875",
+    "name": "C1-10",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-2": {
+    "id": "way/354512876",
+    "name": "C1-2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-01": {
+    "id": "way/354512878",
+    "name": "C1-01",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-5": {
+    "id": "way/354512881",
+    "name": "C1-5",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "F1": {
+    "id": "way/354512883",
+    "name": "F1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-3": {
+    "id": "way/354512886",
+    "name": "D-3",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C2_01": {
+    "id": "way/354512891",
+    "name": "C2 01",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-6": {
+    "id": "way/354512893",
+    "name": "D-6",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C29_30": {
+    "id": "way/354512895",
+    "name": "C29&30",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B21_22": {
+    "id": "way/354512896",
+    "name": "B21&22",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-7": {
+    "id": "way/354512898",
+    "name": "D-7",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-1": {
+    "id": "way/354512899",
+    "name": "D-1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C31_32": {
+    "id": "way/354512901",
+    "name": "C31&32",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-24": {
+    "id": "way/354512903",
+    "name": "E1-24",
+    "category": "building",
+    "height": 10.5,
+    "levels": "3"
+  },
+  "D-10": {
+    "id": "way/354512906",
+    "name": "D-10",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-8": {
+    "id": "way/354512909",
+    "name": "D-8",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-11": {
+    "id": "way/354512914",
+    "name": "D-11",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-12": {
+    "id": "way/354512918",
+    "name": "D-12",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "IITM_Shopping_Complex": {
+    "id": "way/354512921",
+    "name": "IITM Shopping Complex",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-9": {
+    "id": "way/354512925",
+    "name": "D-9",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-23": {
+    "id": "way/354512928",
+    "name": "E1-23",
+    "category": "building",
+    "height": 10.5,
+    "levels": "3"
+  },
+  "E1-25": {
+    "id": "way/354512933",
+    "name": "E1-25",
+    "category": "building",
+    "height": 10.5,
+    "levels": "3"
+  },
+  "Marutham__C2-6": {
+    "id": "way/354512946",
+    "name": "Marutham (C2-6)",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Mullai__C2-5": {
+    "id": "way/354512951",
+    "name": "Mullai (C2-5)",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Neithal__C2-4": {
+    "id": "way/354512958",
+    "name": "Neithal (C2-4)",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Kurinji__C2-7": {
+    "id": "way/354512965",
+    "name": "Kurinji (C2-7)",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354512970": {
+    "id": "way/354512970",
+    "name": "way_354512970",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B17_18": {
+    "id": "way/354512972",
+    "name": "B17&18",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-20": {
+    "id": "way/354512974",
+    "name": "E1-20",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D14": {
+    "id": "way/354512977",
+    "name": "D14",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-29": {
+    "id": "way/354512987",
+    "name": "D-29",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Ladies_Club": {
+    "id": "way/354512989",
+    "name": "Ladies Club",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "D-20": {
+    "id": "way/354513002",
+    "name": "D-20",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "E1-22": {
+    "id": "way/354513005",
+    "name": "E1-22",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-11": {
+    "id": "way/354513008",
+    "name": "E-11",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513015": {
+    "id": "way/354513015",
+    "name": "way_354513015",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-19": {
+    "id": "way/354513018",
+    "name": "D-19",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "way_354513021": {
+    "id": "way/354513021",
+    "name": "way_354513021",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "MOH": {
+    "id": "way/354513024",
+    "name": "MOH",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513028": {
+    "id": "way/354513028",
+    "name": "way_354513028",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C-11": {
+    "id": "way/354513031",
+    "name": "C-11",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-16": {
+    "id": "way/354513034",
+    "name": "E1-16",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-8": {
+    "id": "way/354513044",
+    "name": "E-8",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-8": {
+    "id": "way/354513048",
+    "name": "C1-8",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-13": {
+    "id": "way/354513052",
+    "name": "E-13",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "G-2": {
+    "id": "way/354513055",
+    "name": "G-2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513093": {
+    "id": "way/354513093",
+    "name": "way_354513093",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B13_14": {
+    "id": "way/354513096",
+    "name": "B13&14",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B8": {
+    "id": "way/354513098",
+    "name": "B8",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C23_24": {
+    "id": "way/354513101",
+    "name": "C23&24",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-17": {
+    "id": "way/354513103",
+    "name": "E1-17",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513107": {
+    "id": "way/354513107",
+    "name": "way_354513107",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-25": {
+    "id": "way/354513116",
+    "name": "D-25",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513119": {
+    "id": "way/354513119",
+    "name": "way_354513119",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-7": {
+    "id": "way/354513123",
+    "name": "C1-7",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-4": {
+    "id": "way/354513125",
+    "name": "E-4",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "SSQ-2": {
+    "id": "way/354513128",
+    "name": "SSQ-2",
+    "category": "building",
+    "height": 10.5,
+    "levels": "3"
+  },
+  "C-05": {
+    "id": "way/354513138",
+    "name": "C-05",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-5": {
+    "id": "way/354513140",
+    "name": "E-5",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-2": {
+    "id": "way/354513146",
+    "name": "E1-2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C27_28": {
+    "id": "way/354513150",
+    "name": "C27&28",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C-04": {
+    "id": "way/354513159",
+    "name": "C-04",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B15_16": {
+    "id": "way/354513163",
+    "name": "B15&16",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-14": {
+    "id": "way/354513166",
+    "name": "E1-14",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-19": {
+    "id": "way/354513168",
+    "name": "E1-19",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513170": {
+    "id": "way/354513170",
+    "name": "way_354513170",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "G-1": {
+    "id": "way/354513173",
+    "name": "G-1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-15": {
+    "id": "way/354513176",
+    "name": "D-15",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B1_2": {
+    "id": "way/354513179",
+    "name": "B1&2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Z-3": {
+    "id": "way/354513182",
+    "name": "Z-3",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-18": {
+    "id": "way/354513185",
+    "name": "E1-18",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "G1_Quarters": {
+    "id": "way/354513192",
+    "name": "G1 Quarters",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513197": {
+    "id": "way/354513197",
+    "name": "way_354513197",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B-10": {
+    "id": "way/354513198",
+    "name": "B-10",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-9": {
+    "id": "way/354513204",
+    "name": "E1-9",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-23": {
+    "id": "way/354513207",
+    "name": "D-23",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "G-4": {
+    "id": "way/354513212",
+    "name": "G-4",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Z-2": {
+    "id": "way/354513215",
+    "name": "Z-2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B-4": {
+    "id": "way/354513217",
+    "name": "B-4",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C2-03": {
+    "id": "way/354513219",
+    "name": "C2-03",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C7": {
+    "id": "way/354513224",
+    "name": "C7",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D1_25-48": {
+    "id": "way/354513226",
+    "name": "D1(25-48)",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-2": {
+    "id": "way/354513231",
+    "name": "D-2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-2": {
+    "id": "way/354513234",
+    "name": "E-2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513236": {
+    "id": "way/354513236",
+    "name": "way_354513236",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-28": {
+    "id": "way/354513240",
+    "name": "D-28",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513242": {
+    "id": "way/354513242",
+    "name": "way_354513242",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-10": {
+    "id": "way/354513244",
+    "name": "E1-10",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B9": {
+    "id": "way/354513246",
+    "name": "B9",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C-1": {
+    "id": "way/354513249",
+    "name": "C-1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-6": {
+    "id": "way/354513251",
+    "name": "E-6",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-4": {
+    "id": "way/354513253",
+    "name": "E1-4",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-3": {
+    "id": "way/354513256",
+    "name": "E1-3",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-6": {
+    "id": "way/354513260",
+    "name": "C1-6",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "MSQ1": {
+    "id": "way/354513265",
+    "name": "MSQ1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-31": {
+    "id": "way/354513271",
+    "name": "D-31",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-12": {
+    "id": "way/354513278",
+    "name": "E-12",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-26": {
+    "id": "way/354513280",
+    "name": "D-26",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513283": {
+    "id": "way/354513283",
+    "name": "way_354513283",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-9": {
+    "id": "way/354513287",
+    "name": "E-9",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-7": {
+    "id": "way/354513290",
+    "name": "E1-7",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "F5": {
+    "id": "way/354513293",
+    "name": "F5",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D1_73-96": {
+    "id": "way/354513296",
+    "name": "D1(73-96)",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "BE-24": {
+    "id": "way/354513303",
+    "name": "BE-24",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C-12": {
+    "id": "way/354513305",
+    "name": "C-12",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513308": {
+    "id": "way/354513308",
+    "name": "way_354513308",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C25_26": {
+    "id": "way/354513311",
+    "name": "C25&26",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C8": {
+    "id": "way/354513314",
+    "name": "C8",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "MRI_MRS": {
+    "id": "way/354513317",
+    "name": "MRI/MRS",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B7_8": {
+    "id": "way/354513320",
+    "name": "B7&8",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B11_12": {
+    "id": "way/354513324",
+    "name": "B11&12",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-27": {
+    "id": "way/354513329",
+    "name": "D-27",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-22": {
+    "id": "way/354513331",
+    "name": "D-22",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C19_20": {
+    "id": "way/354513334",
+    "name": "C19&20",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "G-3": {
+    "id": "way/354513337",
+    "name": "G-3",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-5": {
+    "id": "way/354513342",
+    "name": "D-5",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513345": {
+    "id": "way/354513345",
+    "name": "way_354513345",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Z-1": {
+    "id": "way/354513351",
+    "name": "Z-1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-3": {
+    "id": "way/354513362",
+    "name": "E-3",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-21": {
+    "id": "way/354513367",
+    "name": "E1-21",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-30": {
+    "id": "way/354513370",
+    "name": "D-30",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B-1": {
+    "id": "way/354513380",
+    "name": "B-1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-6": {
+    "id": "way/354513384",
+    "name": "E1-6",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-18": {
+    "id": "way/354513388",
+    "name": "D-18",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "C-3": {
+    "id": "way/354513390",
+    "name": "C-3",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-10": {
+    "id": "way/354513399",
+    "name": "E-10",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D1_49-72": {
+    "id": "way/354513402",
+    "name": "D1(49-72)",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-21": {
+    "id": "way/354513407",
+    "name": "D-21",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "BW-25": {
+    "id": "way/354513411",
+    "name": "BW-25",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513416": {
+    "id": "way/354513416",
+    "name": "way_354513416",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-8": {
+    "id": "way/354513419",
+    "name": "E1-8",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-15": {
+    "id": "way/354513426",
+    "name": "E1-15",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-32": {
+    "id": "way/354513432",
+    "name": "D-32",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513436": {
+    "id": "way/354513436",
+    "name": "way_354513436",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B-2": {
+    "id": "way/354513442",
+    "name": "B-2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513444": {
+    "id": "way/354513444",
+    "name": "way_354513444",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "MSQ_-2": {
+    "id": "way/354513447",
+    "name": "MSQ -2",
+    "category": "building",
+    "height": 10.5,
+    "levels": "3"
+  },
+  "D-17": {
+    "id": "way/354513452",
+    "name": "D-17",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "D-5.001": {
+    "id": "way/354513458",
+    "name": "D-5",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513465": {
+    "id": "way/354513465",
+    "name": "way_354513465",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "SSQ1": {
+    "id": "way/354513467",
+    "name": "SSQ1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513473": {
+    "id": "way/354513473",
+    "name": "way_354513473",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513480": {
+    "id": "way/354513480",
+    "name": "way_354513480",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D13": {
+    "id": "way/354513484",
+    "name": "D13",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-9": {
+    "id": "way/354513485",
+    "name": "C1-9",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-24": {
+    "id": "way/354513487",
+    "name": "D-24",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Directors_Quarters": {
+    "id": "way/354513489",
+    "name": "Directors Quarters",
+    "category": "building",
+    "height": 7.0,
+    "levels": "2"
+  },
+  "way_354513492": {
+    "id": "way/354513492",
+    "name": "way_354513492",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B3_4": {
+    "id": "way/354513502",
+    "name": "B3&4",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C14A_14B": {
+    "id": "way/354513504",
+    "name": "C14A&14B",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Maintanence_Office_Telephone_Exchange": {
+    "id": "way/354513508",
+    "name": "Maintanence Office/Telephone Exchange",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1_2": {
+    "id": "way/354513510",
+    "name": "C1&2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Electrical_Civil_Maintenance__Residential_Zone": {
+    "id": "way/354513513",
+    "name": "Electrical/Civil Maintenance (Residential Zone)",
+    "category": "building",
+    "height": 7.0,
+    "levels": "2"
+  },
+  "B9_10": {
+    "id": "way/354513517",
+    "name": "B9&10",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C-06": {
+    "id": "way/354513519",
+    "name": "C-06",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-1": {
+    "id": "way/354513524",
+    "name": "E1-1",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "G7_Block": {
+    "id": "way/354513526",
+    "name": "G7 Block",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513529": {
+    "id": "way/354513529",
+    "name": "way_354513529",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C1-4": {
+    "id": "way/354513531",
+    "name": "C1-4",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Ozone_Shed": {
+    "id": "way/354513533",
+    "name": "Ozone Shed",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513535": {
+    "id": "way/354513535",
+    "name": "way_354513535",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C9_10": {
+    "id": "way/354513537",
+    "name": "C9&10",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C21_22": {
+    "id": "way/354513539",
+    "name": "C21&22",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513548": {
+    "id": "way/354513548",
+    "name": "way_354513548",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354513550": {
+    "id": "way/354513550",
+    "name": "way_354513550",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "G5_Block": {
+    "id": "way/354513552",
+    "name": "G5 Block",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E-7": {
+    "id": "way/354513558",
+    "name": "E-7",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C5_6": {
+    "id": "way/354513561",
+    "name": "C5&6",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C11_12": {
+    "id": "way/354513563",
+    "name": "C11&12",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B19_20": {
+    "id": "way/354513566",
+    "name": "B19&20",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "D-16": {
+    "id": "way/354513568",
+    "name": "D-16",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "F4": {
+    "id": "way/354513579",
+    "name": "F4",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "C15_16": {
+    "id": "way/354513581",
+    "name": "C15&16",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540706": {
+    "id": "way/354540706",
+    "name": "way_354540706",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540719": {
+    "id": "way/354540719",
+    "name": "way_354540719",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540732": {
+    "id": "way/354540732",
+    "name": "way_354540732",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540745": {
+    "id": "way/354540745",
+    "name": "way_354540745",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540766": {
+    "id": "way/354540766",
+    "name": "way_354540766",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540772": {
+    "id": "way/354540772",
+    "name": "way_354540772",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540835": {
+    "id": "way/354540835",
+    "name": "way_354540835",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540845": {
+    "id": "way/354540845",
+    "name": "way_354540845",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540903": {
+    "id": "way/354540903",
+    "name": "way_354540903",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540926": {
+    "id": "way/354540926",
+    "name": "way_354540926",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540964": {
+    "id": "way/354540964",
+    "name": "way_354540964",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354540974": {
+    "id": "way/354540974",
+    "name": "way_354540974",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354541002": {
+    "id": "way/354541002",
+    "name": "way_354541002",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354541188": {
+    "id": "way/354541188",
+    "name": "way_354541188",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354570811": {
+    "id": "way/354570811",
+    "name": "way_354570811",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Sump": {
+    "id": "way/354743618",
+    "name": "Sump",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794166": {
+    "id": "way/354794166",
+    "name": "way_354794166",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794168": {
+    "id": "way/354794168",
+    "name": "way_354794168",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794232": {
+    "id": "way/354794232",
+    "name": "way_354794232",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794238": {
+    "id": "way/354794238",
+    "name": "way_354794238",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794267": {
+    "id": "way/354794267",
+    "name": "way_354794267",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794361": {
+    "id": "way/354794361",
+    "name": "way_354794361",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794500": {
+    "id": "way/354794500",
+    "name": "way_354794500",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794550": {
+    "id": "way/354794550",
+    "name": "way_354794550",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_354794604": {
+    "id": "way/354794604",
+    "name": "way_354794604",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Quarter": {
+    "id": "way/354810467",
+    "name": "Quarter",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Quarter.001": {
+    "id": "way/354810485",
+    "name": "Quarter",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Bus_Shed": {
+    "id": "way/354810503",
+    "name": "Bus Shed",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "Electrical_Sub-station": {
+    "id": "way/354810540",
+    "name": "Electrical Sub-station",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "Nilgiri_Mess": {
+    "id": "way/354810574",
+    "name": "Nilgiri Mess",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Warden_Quarters": {
+    "id": "way/354810666",
+    "name": "Warden Quarters",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "NCC_Building": {
+    "id": "way/354810696",
+    "name": "NCC Building",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Pump_House": {
+    "id": "way/364295671",
+    "name": "Pump House",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Main_UG_Sump": {
+    "id": "way/364295804",
+    "name": "Main UG Sump",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_369070251": {
+    "id": "way/369070251",
+    "name": "way_369070251",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_369070254": {
+    "id": "way/369070254",
+    "name": "way_369070254",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_369070267": {
+    "id": "way/369070267",
+    "name": "way_369070267",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_369070270": {
+    "id": "way/369070270",
+    "name": "way_369070270",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_369070274": {
+    "id": "way/369070274",
+    "name": "way_369070274",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Campus_Cafe": {
+    "id": "way/430507965",
+    "name": "Campus Cafe",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Refrigeration_and_Airconditioning_Lab": {
+    "id": "way/589399201",
+    "name": "Refrigeration and Airconditioning Lab",
+    "category": "academic",
+    "height": 7.0,
+    "levels": "2"
+  },
+  "Thermodynamics_and_Combustion_Engines_Laboratory": {
+    "id": "way/589399202",
+    "name": "Thermodynamics and Combustion Engines Laboratory",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Gas_Dynamics_Lab": {
+    "id": "way/589399203",
+    "name": "Gas Dynamics Lab",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Rarified_Gas_Dynamics_Lab": {
+    "id": "way/589399204",
+    "name": "Rarified Gas Dynamics Lab",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "IIT_Madras_Swimming_Pool": {
+    "id": "way/589416419",
+    "name": "IIT Madras Swimming Pool",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Humanities_and_Social_Sciences_Block__HSB": {
+    "id": "way/589840572",
+    "name": "Humanities and Social Sciences Block (HSB)",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Department_of_Physics": {
+    "id": "way/589840573",
+    "name": "Department of Physics",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Central_Electronics_Centre__CEC": {
+    "id": "way/589840576",
+    "name": "Central Electronics Centre (CEC)",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Cafe_Coffee_Day_Higginbotham_s": {
+    "id": "way/589916788",
+    "name": "Cafe Coffee Day;Higginbotham's",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Rocket___Missile_Lab": {
+    "id": "way/1075935409",
+    "name": "Rocket & Missile Lab",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Propellant_Combustion": {
+    "id": "way/1082472747",
+    "name": "Propellant Combustion",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "CFD_HTML_Annex": {
+    "id": "way/1082472748",
+    "name": "CFD HTML Annex",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Building_Science_Block__BSB": {
+    "id": "way/1082797566",
+    "name": "Building Science Block (BSB)",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Department_of_Computer_Science_and_Engineering": {
+    "id": "way/1082797567",
+    "name": "Department of Computer Science and Engineering",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Quark_Canteen": {
+    "id": "way/1082801442",
+    "name": "Quark Canteen",
+    "category": "building",
+    "height": 7.0,
+    "levels": "2"
+  },
+  "Mechanical_Science_Block__MSB": {
+    "id": "way/1083228981",
+    "name": "Mechanical Science Block (MSB)",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Classroom_Complex__CRC": {
+    "id": "way/1083228982",
+    "name": "Classroom Complex (CRC)",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "Prime_Mart": {
+    "id": "way/1222733153",
+    "name": "Prime Mart",
+    "category": "building",
+    "height": 3.5,
+    "levels": "1"
+  },
+  "way_1222733154": {
+    "id": "way/1222733154",
+    "name": "way_1222733154",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1222733158": {
+    "id": "way/1222733158",
+    "name": "way_1222733158",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1254617157": {
+    "id": "way/1254617157",
+    "name": "way_1254617157",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Chera": {
+    "id": "way/1254617158",
+    "name": "Chera",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Chola": {
+    "id": "way/1254617162",
+    "name": "Chola",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Pandiya": {
+    "id": "way/1254617167",
+    "name": "Pandiya",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Materials_Science_Research_Centre__MSRC___IIT_Madras": {
+    "id": "way/1257796841",
+    "name": "Materials Science Research Centre (MSRC), IIT Madras",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "E1-5": {
+    "id": "way/1286193558",
+    "name": "E1-5",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Impact_Testing_Lab": {
+    "id": "way/1286193559",
+    "name": "Impact Testing Lab",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "MSQ2": {
+    "id": "way/1286193560",
+    "name": "MSQ2",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "B5_6": {
+    "id": "way/1286201768",
+    "name": "B5&6",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "UG_Sump": {
+    "id": "way/1286201770",
+    "name": "UG Sump",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "PG_Senapathy_Centre": {
+    "id": "way/1286201771",
+    "name": "PG Senapathy Centre",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "S_Ranganathan_Building": {
+    "id": "way/1444444755",
+    "name": "S Ranganathan Building",
+    "category": "academic",
+    "height": 16.0,
+    "levels": null
+  },
+  "way_1458957619": {
+    "id": "way/1458957619",
+    "name": "way_1458957619",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1458957620": {
+    "id": "way/1458957620",
+    "name": "way_1458957620",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1458961204": {
+    "id": "way/1458961204",
+    "name": "way_1458961204",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Central_Lecture_Theatre": {
+    "id": "way/1458961210",
+    "name": "Central Lecture Theatre",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459219338": {
+    "id": "way/1459219338",
+    "name": "way_1459219338",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459219339": {
+    "id": "way/1459219339",
+    "name": "way_1459219339",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459219340": {
+    "id": "way/1459219340",
+    "name": "way_1459219340",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459219341": {
+    "id": "way/1459219341",
+    "name": "way_1459219341",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "Central_Library": {
+    "id": "way/1459226733",
+    "name": "Central Library",
+    "category": "building",
+    "height": 21.0,
+    "levels": "6"
+  },
+  "way_1459227621": {
+    "id": "way/1459227621",
+    "name": "way_1459227621",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459251513": {
+    "id": "way/1459251513",
+    "name": "way_1459251513",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459251514": {
+    "id": "way/1459251514",
+    "name": "way_1459251514",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459251516": {
+    "id": "way/1459251516",
+    "name": "way_1459251516",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459251517": {
+    "id": "way/1459251517",
+    "name": "way_1459251517",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459251521": {
+    "id": "way/1459251521",
+    "name": "way_1459251521",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  },
+  "way_1459333532": {
+    "id": "way/1459333532",
+    "name": "way_1459333532",
+    "category": "building",
+    "height": 8.0,
+    "levels": null
+  }
+}
