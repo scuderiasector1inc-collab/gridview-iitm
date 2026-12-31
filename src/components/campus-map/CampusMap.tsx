@@ -1,6 +1,12 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
+import {
+  EXTRA_LANDMARKS,
+  MOVING_MOUNTAINS_STOPS,
+  type ExtraLandmark,
+  type OfficialTransitStop,
+} from '../../data/extraLandmarks';
 import { BuildingInfoCard } from './BuildingInfoCard';
 import { CampusControlsHUD } from './CampusControlsHUD';
 import { CampusScene, type GlideMarkerState } from './CampusScene';
@@ -21,6 +27,7 @@ import {
 } from './navigation';
 import { NavigationPanel } from './NavigationPanel';
 import { SearchOverlay } from './SearchOverlay';
+import { ExtraLandmarkInfoCard, StopInfoCard } from './StopInfoCard';
 import {
   fetchTransitSnapshot,
   type BusStop,
@@ -155,7 +162,7 @@ export function CampusMap({
   dracoDecoderPath = DEFAULT_DRACO_DECODER_PATH,
   initialViewMode = 'aerial',
   streetEyeHeight = 2.2,
-  title = 'IIT Madras · Project Grand Slam',
+  title = 'IIT Madras GridView',
   className = 'h-screen w-screen',
 }: CampusMapProps) {
   const [metadata, setMetadata] = useState<CampusMetadataMap | null>(null);
@@ -197,6 +204,8 @@ export function CampusMap({
   const [transitError, setTransitError] = useState<string | null>(null);
   const [transitUpdatedAt, setTransitUpdatedAt] = useState<string | null>(null);
   const [selectedVehicleNo, setSelectedVehicleNo] = useState<string | null>(null);
+  const [selectedOfficialStop, setSelectedOfficialStop] = useState<OfficialTransitStop | null>(null);
+  const [selectedExtraLandmark, setSelectedExtraLandmark] = useState<ExtraLandmark | null>(null);
 
   const metricsRef = useRef<SceneMetrics | null>(null);
   const roadGraphRef = useRef<RoadGraph>({
@@ -344,9 +353,189 @@ export function CampusMap({
     [viewMode, streetEyeHeight]
   );
 
-  // Focus camera onto a clicked bus stop
+  // Merge extra landmarks as searchable ResolvedBuilding-shaped entries so search finds OAT, CFI, Main Gate, etc.
+  const combinedSearchable = useMemo(() => {
+    const extras: ResolvedBuilding[] = EXTRA_LANDMARKS.map((lm) => {
+      const center = new THREE.Vector3(lm.x, 4, lm.z);
+      const size = new THREE.Vector3(18, 12, 18);
+      const box = new THREE.Box3().setFromCenterAndSize(center, size);
+      return {
+        id: lm.id,
+        meshKey: lm.id,
+        name: lm.name,
+        isNamed: true,
+        category:
+          lm.category === 'Hostel'
+            ? 'Hostel'
+            : lm.category === 'Academic'
+              ? 'Academic'
+              : lm.category === 'Food'
+                ? 'Mess'
+                : 'Landmark',
+        rawCategory: lm.category,
+        height: null,
+        levels: null,
+        box,
+        center,
+        labelPosition: new THREE.Vector3(lm.x, lm.y, lm.z),
+        size,
+        meshes: [],
+        labelPriority: lm.isMajor ? 60 : 40,
+        isMajor: lm.isMajor,
+      };
+    });
+    return [...searchableBuildings, ...extras].sort((a, b) => a.name.localeCompare(b.name));
+  }, [searchableBuildings]);
+
+  // Nearest live vehicle arrival for the currently selected official bus/E-cart stop
+  const selectedStopArrival = useMemo(() => {
+    if (!selectedOfficialStop) {
+      return { vehicle: null as LiveVehicle | null, distanceMeters: null as number | null, etaLabel: '—' };
+    }
+    const pool = transitVehicles.filter((v) => {
+      if (selectedOfficialStop.stopType === 'bus') return v.kind === 'BUS';
+      if (selectedOfficialStop.stopType === 'cart') return v.kind === 'EV';
+      return true;
+    });
+    let best: LiveVehicle | null = null;
+    let bestDist = Infinity;
+    for (const v of pool) {
+      const d = Math.hypot(v.x - selectedOfficialStop.x, v.z - selectedOfficialStop.z);
+      if (d < bestDist) {
+        bestDist = d;
+        best = v;
+      }
+    }
+    if (!best) return { vehicle: null, distanceMeters: null, etaLabel: 'No live vehicles' };
+    const distM = Math.round(bestDist);
+    if (distM < 45) return { vehicle: best, distanceMeters: distM, etaLabel: 'At stop' };
+    const kmh = best.speed >= 4 ? Math.min(35, best.speed) : best.kind === 'BUS' ? 18 : 14;
+    const min = Math.max(1, Math.round((distM * 1.22) / ((kmh * 1000) / 60)));
+    return { vehicle: best, distanceMeters: distM, etaLabel: `~${min} min` };
+  }, [selectedOfficialStop, transitVehicles]);
+
+  // Focus camera onto a clicked official Moving Mountains bus/E-cart stop
+  const handleSelectOfficialStop = useCallback(
+    (stop: OfficialTransitStop) => {
+      setSelectedOfficialStop(stop);
+      setSelectedExtraLandmark(null);
+      setSelectedVehicleNo(null);
+      setSelectedBuilding(null);
+      const metrics = metricsRef.current;
+      if (!metrics) return;
+      const target = new THREE.Vector3(stop.x, metrics.groundY + 4, stop.z);
+      if (viewMode === 'street') {
+        setCameraGoal({
+          token: nextToken(),
+          position: new THREE.Vector3(stop.x + 22, metrics.groundY + streetEyeHeight, stop.z + 24),
+          target,
+          preserveDirection: false,
+          speed: 4.2,
+        });
+      } else {
+        setCameraGoal({
+          token: nextToken(),
+          position: new THREE.Vector3(stop.x + 58, metrics.groundY + 66, stop.z + 78),
+          target,
+          preserveDirection: false,
+          speed: 4.2,
+        });
+      }
+    },
+    [viewMode, streetEyeHeight]
+  );
+
+  // Jump straight to eye-level Street View at a selected stop
+  const handleJumpStopToStreet = useCallback(() => {
+    if (!selectedOfficialStop || !metricsRef.current) return;
+    const metrics = metricsRef.current;
+    setViewMode('street');
+    setCameraGoal({
+      token: nextToken(),
+      position: new THREE.Vector3(
+        selectedOfficialStop.x + 20,
+        metrics.groundY + streetEyeHeight,
+        selectedOfficialStop.z + 24
+      ),
+      target: new THREE.Vector3(
+        selectedOfficialStop.x,
+        metrics.groundY + streetEyeHeight + 1.5,
+        selectedOfficialStop.z
+      ),
+      preserveDirection: false,
+      speed: 4.2,
+    });
+  }, [selectedOfficialStop, streetEyeHeight]);
+
+  // Focus camera onto a clicked extra landmark (OAT, CFI, Gajendra Circle, Main Gate, etc.)
+  const handleSelectExtraLandmark = useCallback(
+    (lm: ExtraLandmark) => {
+      setSelectedExtraLandmark(lm);
+      setSelectedOfficialStop(null);
+      setSelectedVehicleNo(null);
+      setSelectedBuilding(null);
+      const metrics = metricsRef.current;
+      if (!metrics) return;
+      const target = new THREE.Vector3(lm.x, metrics.groundY + 10, lm.z);
+      if (viewMode === 'street') {
+        setCameraGoal({
+          token: nextToken(),
+          position: new THREE.Vector3(lm.x + 34, metrics.groundY + streetEyeHeight, lm.z + 38),
+          target,
+          preserveDirection: false,
+          speed: 4.2,
+        });
+      } else {
+        setCameraGoal({
+          token: nextToken(),
+          position: new THREE.Vector3(lm.x + 75, metrics.groundY + 88, lm.z + 95),
+          target,
+          preserveDirection: false,
+          speed: 4.2,
+        });
+      }
+    },
+    [viewMode, streetEyeHeight]
+  );
+
+  const handleJumpLandmarkToStreet = useCallback(() => {
+    if (!selectedExtraLandmark || !metricsRef.current) return;
+    const metrics = metricsRef.current;
+    setViewMode('street');
+    setCameraGoal({
+      token: nextToken(),
+      position: new THREE.Vector3(
+        selectedExtraLandmark.x + 32,
+        metrics.groundY + streetEyeHeight,
+        selectedExtraLandmark.z + 36
+      ),
+      target: new THREE.Vector3(
+        selectedExtraLandmark.x,
+        metrics.groundY + streetEyeHeight + 3,
+        selectedExtraLandmark.z
+      ),
+      preserveDirection: false,
+      speed: 4.2,
+    });
+  }, [selectedExtraLandmark, streetEyeHeight]);
+
+  // Focus camera onto a clicked bus stop from TransitPanel list
   const handleSelectStop = useCallback(
     (stop: BusStop) => {
+      // Match to nearest official stop if available so StopInfoCard opens cleanly
+      let best: OfficialTransitStop | null = null;
+      let bestD = Infinity;
+      for (const s of MOVING_MOUNTAINS_STOPS) {
+        const d = Math.hypot(s.x - stop.x, s.z - stop.z);
+        if (d < bestD) {
+          bestD = d;
+          best = s;
+        }
+      }
+      if (best && bestD < 80) {
+        handleSelectOfficialStop(best);
+        return;
+      }
       setSelectedVehicleNo(null);
       setSelectedBuilding(null);
       const metrics = metricsRef.current;
@@ -360,7 +549,7 @@ export function CampusMap({
         speed: 4.2,
       });
     },
-    []
+    [handleSelectOfficialStop]
   );
 
   // Receive computed Box3 bounds, buildings, and road navigation graph from CampusScene
@@ -399,10 +588,21 @@ export function CampusMap({
     [initialViewMode, streetEyeHeight]
   );
 
-  // Select & smoothly focus a building
+  // Select & smoothly focus a building (handles both GLB buildings & extraLandmarks.ts entries)
   const handleSelectBuilding = useCallback(
     (building: ResolvedBuilding | null) => {
+      if (building && building.id.startsWith('extra:')) {
+        const extra = EXTRA_LANDMARKS.find((l) => l.id === building.id);
+        if (extra) {
+          handleSelectExtraLandmark(extra);
+          return;
+        }
+      }
       setSelectedBuilding(building);
+      if (building) {
+        setSelectedOfficialStop(null);
+        setSelectedExtraLandmark(null);
+      }
       if (!building || !metricsRef.current) return;
 
       setCameraGoal(
@@ -415,7 +615,7 @@ export function CampusMap({
         )
       );
     },
-    [viewMode, streetEyeHeight]
+    [viewMode, streetEyeHeight, handleSelectExtraLandmark]
   );
 
   // Open Navigator with selected building as destination
@@ -651,6 +851,8 @@ export function CampusMap({
     const metrics = metricsRef.current;
     if (!metrics) return;
     setSelectedBuilding(null);
+    setSelectedOfficialStop(null);
+    setSelectedExtraLandmark(null);
     setViewMode('aerial');
     setIsPickingStartOnMap(false);
     setResetSignal((n) => n + 1);
@@ -698,13 +900,17 @@ export function CampusMap({
                 navDestinationLabel={navDestinationLabel}
                 activeRoute={activeRoute}
                 transitVisible={transitOpen || transitVehicles.length > 0}
-                transitShowStops={transitOpen && transitShowStops}
+                transitShowStops={transitShowStops}
                 transitFilter={transitFilter}
                 transitVehicles={transitVehicles}
-                transitStops={transitStops}
+                officialStops={MOVING_MOUNTAINS_STOPS}
+                extraLandmarks={EXTRA_LANDMARKS}
                 selectedVehicleNo={selectedVehicleNo}
+                selectedStopId={selectedOfficialStop?.id ?? null}
+                selectedLandmarkId={selectedExtraLandmark?.id ?? null}
                 onSelectVehicle={handleSelectVehicle}
-                onSelectStop={handleSelectStop}
+                onSelectOfficialStop={handleSelectOfficialStop}
+                onSelectLandmark={handleSelectExtraLandmark}
                 onSceneReady={handleSceneReady}
                 onSelectBuilding={handleSelectBuilding}
                 onHoverBuilding={setHoveredBuildingId}
@@ -743,11 +949,12 @@ export function CampusMap({
             title={title}
             viewMode={viewMode}
             labelMode={labelMode}
-            labeledCount={searchableBuildings.length}
+            labeledCount={combinedSearchable.length}
             navigatorOpen={navigatorOpen}
             hasActiveRoute={Boolean(activeRoute)}
             transitOpen={transitOpen}
             transitCount={transitVehicles.length}
+            stopsVisible={transitShowStops}
             onChangeViewMode={handleChangeViewMode}
             onChangeLabelMode={setLabelMode}
             onToggleNavigator={() => {
@@ -764,19 +971,20 @@ export function CampusMap({
                 return next;
               });
             }}
+            onToggleStops={() => setTransitShowStops((v) => !v)}
             onResetCamera={handleResetCamera}
           />
 
           <SearchOverlay
-            buildings={searchableBuildings}
-            selectedBuildingId={selectedBuilding?.id ?? null}
+            buildings={combinedSearchable}
+            selectedBuildingId={selectedBuilding?.id ?? selectedExtraLandmark?.id ?? null}
             resetSignal={resetSignal}
             onSelectBuilding={handleSelectBuilding}
           />
 
           <NavigationPanel
             isOpen={navigatorOpen}
-            buildings={searchableBuildings}
+            buildings={combinedSearchable}
             travelMode={travelMode}
             walkRoute={walkRoute}
             cycleRoute={cycleRoute}
@@ -833,6 +1041,34 @@ export function CampusMap({
             onJumpToStreet={handleJumpToStreet}
             onNavigateHere={handleNavigateHere}
             onClose={() => setSelectedBuilding(null)}
+          />
+
+          <StopInfoCard
+            stop={selectedOfficialStop}
+            nearestVehicle={selectedStopArrival.vehicle}
+            nearestDistanceMeters={selectedStopArrival.distanceMeters}
+            etaLabel={selectedStopArrival.etaLabel}
+            viewMode={viewMode}
+            onFocus={() => {
+              if (selectedOfficialStop) handleSelectOfficialStop(selectedOfficialStop);
+            }}
+            onJumpToStreet={handleJumpStopToStreet}
+            onClose={() => setSelectedOfficialStop(null)}
+          />
+
+          <ExtraLandmarkInfoCard
+            landmark={selectedExtraLandmark}
+            viewMode={viewMode}
+            onFocus={() => {
+              if (selectedExtraLandmark) handleSelectExtraLandmark(selectedExtraLandmark);
+            }}
+            onJumpToStreet={handleJumpLandmarkToStreet}
+            onNavigateHere={() => {
+              if (!selectedExtraLandmark) return;
+              const matched = combinedSearchable.find((b) => b.id === selectedExtraLandmark.id);
+              if (matched) handleNavigateHere(matched);
+            }}
+            onClose={() => setSelectedExtraLandmark(null)}
           />
         </>
       )}

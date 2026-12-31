@@ -9,7 +9,7 @@ export function CampusMapPage() {
     <CampusMap
       modelUrl="/models/campus_exterior.glb"
       metadataUrl="/models/campus_metadata.json"
-      title="IIT Madras · Project Grand Slam"
+      title="IIT Madras GridView"
       initialViewMode="aerial"
       streetEyeHeight={2.2}
       className="h-screen w-screen"

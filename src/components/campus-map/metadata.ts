@@ -340,6 +340,7 @@ export function analyzeCampusScene(
   meshToBuildingId: WeakMap<THREE.Mesh, string>;
   walkableMeshes: THREE.Mesh[];
   roadMeshes: THREE.Mesh[];
+  iitLakePosition: THREE.Vector3 | null;
   metrics: SceneMetrics;
 } {
   root.updateMatrixWorld(true);
@@ -354,6 +355,7 @@ export function analyzeCampusScene(
   const roadMeshes: THREE.Mesh[] = [];
   const overallBox = new THREE.Box3();
   const groundBox = new THREE.Box3();
+  const lakeBox = new THREE.Box3();
 
   interface Accumulator {
     id: string;
@@ -377,6 +379,9 @@ export function analyzeCampusScene(
     tempBox.setFromObject(mesh);
     if (!tempBox.isEmpty()) {
       overallBox.union(tempBox);
+      if (mesh.name.toLowerCase().includes('iit_lake')) {
+        lakeBox.union(tempBox);
+      }
     }
 
     const match = findMetadataForObject(mesh, metadata, lowerKeyMap);
@@ -496,6 +501,13 @@ export function analyzeCampusScene(
     a.name.localeCompare(b.name)
   );
 
+  let iitLakePosition: THREE.Vector3 | null = null;
+  if (!lakeBox.isEmpty()) {
+    const lakeCenter = new THREE.Vector3();
+    lakeBox.getCenter(lakeCenter);
+    iitLakePosition = new THREE.Vector3(lakeCenter.x, lakeBox.max.y, lakeCenter.z);
+  }
+
   return {
     buildings,
     labeledBuildings,
@@ -503,6 +515,7 @@ export function analyzeCampusScene(
     meshToBuildingId,
     walkableMeshes,
     roadMeshes,
+    iitLakePosition,
     metrics: {
       box: overallBox,
       center: overallCenter,

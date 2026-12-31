@@ -4,11 +4,13 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { BuildingLabels } from './BuildingLabels';
 import { CameraRig } from './CameraRig';
+import { ExtraLandmarksLayer } from './ExtraLandmarksLayer';
 import { LiveBusesLayer } from './LiveBusesLayer';
 import { analyzeCampusScene, isWalkableMesh } from './metadata';
 import { buildRoadGraph, type RoadGraph, type RouteResult } from './navigation';
 import { RouteOverlay } from './RouteOverlay';
-import type { BusStop, LiveVehicle, TransitFilter } from './transit';
+import type { ExtraLandmark, OfficialTransitStop } from '../../data/extraLandmarks';
+import type { LiveVehicle, TransitFilter } from './transit';
 import type {
   CameraGoal,
   CampusMetadataMap,
@@ -44,10 +46,14 @@ interface CampusSceneProps {
   transitShowStops: boolean;
   transitFilter: TransitFilter;
   transitVehicles: LiveVehicle[];
-  transitStops: BusStop[];
+  officialStops: OfficialTransitStop[];
+  extraLandmarks: ExtraLandmark[];
   selectedVehicleNo: string | null;
+  selectedStopId: number | null;
+  selectedLandmarkId: string | null;
   onSelectVehicle: (vehicle: LiveVehicle) => void;
-  onSelectStop: (stop: BusStop) => void;
+  onSelectOfficialStop: (stop: OfficialTransitStop) => void;
+  onSelectLandmark: (landmark: ExtraLandmark) => void;
   onSceneReady: (payload: {
     buildings: ResolvedBuilding[];
     searchableBuildings: ResolvedBuilding[];
@@ -175,10 +181,14 @@ export function CampusScene({
   transitShowStops,
   transitFilter,
   transitVehicles,
-  transitStops,
+  officialStops,
+  extraLandmarks,
   selectedVehicleNo,
+  selectedStopId,
+  selectedLandmarkId,
   onSelectVehicle,
-  onSelectStop,
+  onSelectOfficialStop,
+  onSelectLandmark,
   onSceneReady,
   onSelectBuilding,
   onHoverBuilding,
@@ -485,17 +495,30 @@ export function CampusScene({
         isStreetView={viewMode === 'street'}
       />
 
-      {/* Live Public Transport buses, e-carts, and bus stops */}
+      {/* Live Public Transport buses, e-carts, and all 28 official Moving Mountains stops */}
       <LiveBusesLayer
         visible={transitVisible}
         showStops={transitShowStops}
         filter={transitFilter}
         vehicles={transitVehicles}
-        stops={transitStops}
+        officialStops={officialStops}
         selectedVehicleNo={selectedVehicleNo}
+        selectedStopId={selectedStopId}
         viewMode={viewMode}
+        labelMode={labelMode}
         onSelectVehicle={onSelectVehicle}
-        onSelectStop={onSelectStop}
+        onSelectOfficialStop={onSelectOfficialStop}
+      />
+
+      {/* Missing curated landmarks (extraLandmarks.ts) + real IIT_Lake mesh label */}
+      <ExtraLandmarksLayer
+        landmarks={extraLandmarks}
+        iitLakePosition={analysis.iitLakePosition}
+        viewMode={viewMode}
+        labelMode={labelMode}
+        selectedLandmarkId={selectedLandmarkId}
+        sceneRadius={radius}
+        onSelectLandmark={onSelectLandmark}
       />
 
       {/* Street View click-to-glide pulse marker */}
