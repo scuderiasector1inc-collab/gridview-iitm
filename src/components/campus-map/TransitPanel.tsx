@@ -99,7 +99,7 @@ export function TransitPanel({
     : null;
 
   return (
-    <div className="fixed right-4 top-[4.25rem] z-30 flex max-h-[calc(100vh-9.5rem)] w-80 max-w-[calc(100vw-2rem)] flex-col rounded-2xl border border-slate-700/70 bg-slate-900/92 p-4 shadow-2xl shadow-slate-950/80 backdrop-blur-md">
+    <div className="fixed inset-x-3 bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] z-30 flex max-h-[56dvh] flex-col rounded-2xl border border-slate-700/70 bg-slate-900/94 p-3.5 shadow-2xl shadow-slate-950/80 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-[4.25rem] sm:max-h-[calc(100dvh-9.5rem)] sm:w-80 sm:p-4">
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">

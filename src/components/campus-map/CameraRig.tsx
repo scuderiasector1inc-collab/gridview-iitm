@@ -3,6 +3,7 @@ import { OrbitControls } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { snapToNearestRoad, type RoadGraph } from './navigation';
 import type { CameraGoal, SceneMetrics, ViewMode } from './types';
 
 interface CameraRigProps {
@@ -11,6 +12,7 @@ interface CameraRigProps {
   cameraGoal: CameraGoal | null;
   streetEyeHeight: number;
   walkableMeshes: THREE.Mesh[];
+  roadGraph: RoadGraph;
   onGoalComplete?: () => void;
 }
 
@@ -55,6 +57,7 @@ export function CameraRig({
   cameraGoal,
   streetEyeHeight,
   walkableMeshes,
+  roadGraph,
   onGoalComplete,
 }: CameraRigProps) {
   const { camera, gl } = useThree();
@@ -314,18 +317,53 @@ export function CameraRig({
 
       if (moveVec.current.lengthSq() > 0.0001) {
         moveVec.current.normalize().multiplyScalar(baseSpeed * delta);
-        const nextX = THREE.MathUtils.clamp(
-          camera.position.x + moveVec.current.x,
+        const curX = camera.position.x;
+        const curZ = camera.position.z;
+        const candX = THREE.MathUtils.clamp(
+          curX + moveVec.current.x,
           metrics.box.min.x - 10,
           metrics.box.max.x + 10
         );
-        const nextZ = THREE.MathUtils.clamp(
-          camera.position.z + moveVec.current.z,
+        const candZ = THREE.MathUtils.clamp(
+          curZ + moveVec.current.z,
           metrics.box.min.z - 10,
           metrics.box.max.z + 10
         );
 
-        const groundY = sampleGroundHeight(nextX, nextZ, metrics.groundY);
+        let nextX = curX;
+        let nextZ = curZ;
+
+        // STRICT ON-ROAD MOVEMENT: Street View only moves along actual `Mat_Road` pavement!
+        if (roadGraph.nodes.length > 0) {
+          const tol = 2.0;
+          if (roadGraph.isPointOnRoad(candX, candZ, tol)) {
+            nextX = candX;
+            nextZ = candZ;
+          } else if (roadGraph.isPointOnRoad(candX, curZ, tol)) {
+            // Slide cleanly along X road edge
+            nextX = candX;
+            nextZ = curZ;
+          } else if (roadGraph.isPointOnRoad(curX, candZ, tol)) {
+            // Slide cleanly along Z road edge
+            nextX = curX;
+            nextZ = candZ;
+          } else if (!roadGraph.isPointOnRoad(curX, curZ, tol)) {
+            // If user somehow drifted off road (e.g. resizing/transition), gently pull back onto road
+            const snap = snapToNearestRoad(roadGraph, candX, candZ);
+            if (snap) {
+              nextX = THREE.MathUtils.lerp(curX, snap.position.x, 0.25);
+              nextZ = THREE.MathUtils.lerp(curZ, snap.position.z, 0.25);
+            }
+          }
+        } else {
+          nextX = candX;
+          nextZ = candZ;
+        }
+
+        const groundY =
+          roadGraph.nodes.length > 0
+            ? roadGraph.roadY
+            : sampleGroundHeight(nextX, nextZ, metrics.groundY);
         camera.position.x = nextX;
         camera.position.z = nextZ;
         camera.position.y = THREE.MathUtils.lerp(

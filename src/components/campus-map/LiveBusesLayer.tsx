@@ -161,6 +161,7 @@ function StopPinMarker({
   labelMode,
   onSelect,
 }: StopPinMarkerProps) {
+  const pinGroupRef = useRef<THREE.Group>(null);
   const labelGroupRef = useRef<THREE.Group>(null);
   const posRef = useRef(new THREE.Vector3(stop.x, stop.y, stop.z));
 
@@ -173,20 +174,34 @@ function StopPinMarker({
   const ringColor = stop.stopType === 'cart' ? '#67e8f9' : '#fbbf24';
 
   useFrame(({ camera }) => {
+    const pin = pinGroupRef.current;
     const grp = labelGroupRef.current;
+    const dist = camera.position.distanceTo(posRef.current);
+
+    if (pin) {
+      if (viewMode === 'street') {
+        // Hide pin if camera is practically inside it; otherwise render compact street-scale marker
+        pin.visible = dist > 7;
+        pin.scale.setScalar(0.38);
+      } else {
+        pin.visible = true;
+        pin.scale.setScalar(1);
+      }
+    }
+
     if (!grp) return;
-    if (isSelected) {
+    if (isSelected && !(viewMode === 'street' && dist < 8)) {
       grp.visible = true;
       return;
     }
-    const dist = camera.position.distanceTo(posRef.current);
     // Keep Aerial View clean by showing stop names only when zoomed closer (or selected)
     const maxDist = viewMode === 'street' ? 140 : 280;
-    grp.visible = labelMode !== 'off' && dist < maxDist;
+    grp.visible = labelMode !== 'off' && dist < maxDist && !(viewMode === 'street' && dist < 8);
   });
 
   return (
     <group
+      ref={pinGroupRef}
       position={[stop.x, 0, stop.z]}
       onClick={(e) => {
         e.stopPropagation();

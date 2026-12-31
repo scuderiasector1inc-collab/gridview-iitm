@@ -917,3 +917,116 @@ export function findSuggestedStartBuilding(
   }
   return buildings[0] ?? null;
 }
+
+/**
+ * Snaps any (x, z) coordinate onto the nearest node of the main connected road network.
+ * Returns null only if the road graph is empty.
+ */
+export function snapToNearestRoad(
+  graph: RoadGraph,
+  x: number,
+  z: number,
+  avoidBox?: THREE.Box3 | null
+): { position: THREE.Vector3; node: CampusGraphNode } | null {
+  if (graph.nodes.length === 0) return null;
+  const mask = getMainComponentMask(graph.nodes);
+
+  // Prefer a road node cleanly outside `avoidBox` (if given) so Street View stands across the road,
+  // not pressed 4m against a giant facade wall!
+  const expanded = avoidBox ? avoidBox.clone().expandByScalar(18) : null;
+  let bestOutside: CampusGraphNode | null = null;
+  let bestOutsideDSq = Infinity;
+  let bestAny: CampusGraphNode | null = null;
+  let bestAnyDSq = Infinity;
+
+  for (let i = 0; i < graph.nodes.length; i++) {
+    if (mask && !mask[i]) continue;
+    const n = graph.nodes[i];
+    const dSq = (n.x - x) ** 2 + (n.z - z) ** 2;
+    if (dSq < bestAnyDSq) {
+      bestAnyDSq = dSq;
+      bestAny = n;
+    }
+    if (expanded) {
+      const test = new THREE.Vector3(n.x, (expanded.min.y + expanded.max.y) * 0.5, n.z);
+      if (expanded.containsPoint(test)) continue;
+    }
+    if (dSq < bestOutsideDSq) {
+      bestOutsideDSq = dSq;
+      bestOutside = n;
+    }
+  }
+
+  const chosen = bestOutside ?? bestAny;
+  if (!chosen) return null;
+
+  return {
+    position: new THREE.Vector3(chosen.x, graph.roadY, chosen.z),
+    node: chosen,
+  };
+}
+
+/**
+ * Finds an unobstructed **on-road** Street View camera position and look-at target:
+ * - If `lookAtTarget` is provided (building/stop/landmark), stands on the nearest road outside
+ *   `avoidBox` facing directly toward the target.
+ * - Otherwise, stands on the nearest road looking **straight down a connected road segment**
+ *   so the user always sees open asphalt stretching ahead instead of a building wall!
+ */
+export function findRoadViewpoint(
+  graph: RoadGraph,
+  anchorX: number,
+  anchorZ: number,
+  eyeHeight: number,
+  options?: {
+    avoidBox?: THREE.Box3 | null;
+    lookAtTarget?: THREE.Vector3 | null;
+  }
+): { position: THREE.Vector3; target: THREE.Vector3 } | null {
+  const snap = snapToNearestRoad(graph, anchorX, anchorZ, options?.avoidBox);
+  if (!snap) return null;
+
+  const camPos = new THREE.Vector3(snap.position.x, graph.roadY + eyeHeight, snap.position.z);
+
+  if (options?.lookAtTarget) {
+    const t = options.lookAtTarget.clone();
+    // Ensure a slight upward angle toward building facade if target is close
+    const dist = Math.hypot(t.x - camPos.x, t.z - camPos.z);
+    if (dist > 3) {
+      t.y = Math.max(graph.roadY + eyeHeight + 0.8, Math.min(t.y, graph.roadY + eyeHeight + 12));
+      return { position: camPos, target: t };
+    }
+  }
+
+  // Default: look straight down the longest connected road segment (prefer wide main roads!)
+  let bestNeighbor: CampusGraphNode | null = null;
+  let bestScore = -Infinity;
+  for (const edge of snap.node.neighbors) {
+    const nb = graph.nodes[edge.id];
+    if (!nb) continue;
+    const score = edge.cost + (edge.isMainRoad ? 14 : 0);
+    if (score > bestScore) {
+      bestScore = score;
+      bestNeighbor = nb;
+    }
+  }
+
+  if (bestNeighbor) {
+    const dx = bestNeighbor.x - snap.node.x;
+    const dz = bestNeighbor.z - snap.node.z;
+    const len = Math.hypot(dx, dz) || 1;
+    return {
+      position: camPos,
+      target: new THREE.Vector3(
+        camPos.x + (dx / len) * 35,
+        graph.roadY + eyeHeight + 0.5,
+        camPos.z + (dz / len) * 35
+      ),
+    };
+  }
+
+  return {
+    position: camPos,
+    target: new THREE.Vector3(camPos.x, graph.roadY + eyeHeight + 0.5, camPos.z - 30),
+  };
+}

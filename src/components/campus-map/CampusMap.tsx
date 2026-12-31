@@ -20,8 +20,10 @@ import { LoadingOverlay } from './LoadingOverlay';
 import { fetchCampusMetadata } from './metadata';
 import {
   computeCampusRoute,
+  findRoadViewpoint,
   findSuggestedStartBuilding,
   requestCampusGeolocation,
+  snapToNearestRoad,
   type RoadGraph,
   type RouteResult,
 } from './navigation';
@@ -107,11 +109,39 @@ function getBuildingFocusGoal(
   mode: ViewMode,
   metrics: SceneMetrics,
   streetEyeHeight: number,
-  token: number
+  token: number,
+  roadGraph?: RoadGraph
 ): CameraGoal {
   const span = Math.max(building.size.x, building.size.y, building.size.z, 18);
 
   if (mode === 'street') {
+    // Always stand on the nearest real road outside the building footprint looking at it!
+    if (roadGraph && roadGraph.nodes.length > 0) {
+      const vp = findRoadViewpoint(
+        roadGraph,
+        building.center.x,
+        building.center.z,
+        streetEyeHeight,
+        {
+          avoidBox: building.box,
+          lookAtTarget: new THREE.Vector3(
+            building.center.x,
+            roadGraph.roadY + streetEyeHeight + Math.min(8, building.size.y * 0.45),
+            building.center.z
+          ),
+        }
+      );
+      if (vp) {
+        return {
+          token,
+          position: vp.position,
+          target: vp.target,
+          preserveDirection: false,
+          speed: 4.2,
+        };
+      }
+    }
+
     const standOff = Math.max(42, span * 1.38);
     const camPos = new THREE.Vector3(
       building.center.x + standOff * 0.52,
@@ -163,7 +193,7 @@ export function CampusMap({
   initialViewMode = 'aerial',
   streetEyeHeight = 2.2,
   title = 'IIT Madras GridView',
-  className = 'h-screen w-screen',
+  className = 'h-[100dvh] w-screen',
 }: CampusMapProps) {
   const [metadata, setMetadata] = useState<CampusMetadataMap | null>(null);
   const [metadataError, setMetadataError] = useState<string | null>(null);
@@ -421,6 +451,10 @@ export function CampusMap({
       setSelectedExtraLandmark(null);
       setSelectedVehicleNo(null);
       setSelectedBuilding(null);
+      if (window.innerWidth < 640) {
+        setTransitOpen(false);
+        setNavigatorOpen(false);
+      }
       const metrics = metricsRef.current;
       if (!metrics) return;
       const target = new THREE.Vector3(stop.x, metrics.groundY + 4, stop.z);
@@ -445,11 +479,31 @@ export function CampusMap({
     [viewMode, streetEyeHeight]
   );
 
-  // Jump straight to eye-level Street View at a selected stop
+  // Jump straight to eye-level Street View on the nearest real road at a selected stop
   const handleJumpStopToStreet = useCallback(() => {
     if (!selectedOfficialStop || !metricsRef.current) return;
     const metrics = metricsRef.current;
     setViewMode('street');
+    setTransitOpen(false);
+    setNavigatorOpen(false);
+
+    const vp = findRoadViewpoint(
+      roadGraphRef.current,
+      selectedOfficialStop.x,
+      selectedOfficialStop.z,
+      streetEyeHeight
+    );
+    if (vp) {
+      setCameraGoal({
+        token: nextToken(),
+        position: vp.position,
+        target: vp.target,
+        preserveDirection: false,
+        speed: 4.2,
+      });
+      return;
+    }
+
     setCameraGoal({
       token: nextToken(),
       position: new THREE.Vector3(
@@ -474,6 +528,10 @@ export function CampusMap({
       setSelectedOfficialStop(null);
       setSelectedVehicleNo(null);
       setSelectedBuilding(null);
+      if (window.innerWidth < 640) {
+        setTransitOpen(false);
+        setNavigatorOpen(false);
+      }
       const metrics = metricsRef.current;
       if (!metrics) return;
       const target = new THREE.Vector3(lm.x, metrics.groundY + 10, lm.z);
@@ -502,6 +560,33 @@ export function CampusMap({
     if (!selectedExtraLandmark || !metricsRef.current) return;
     const metrics = metricsRef.current;
     setViewMode('street');
+    setTransitOpen(false);
+    setNavigatorOpen(false);
+
+    const vp = findRoadViewpoint(
+      roadGraphRef.current,
+      selectedExtraLandmark.x,
+      selectedExtraLandmark.z,
+      streetEyeHeight,
+      {
+        lookAtTarget: new THREE.Vector3(
+          selectedExtraLandmark.x,
+          roadGraphRef.current.roadY + streetEyeHeight + 3,
+          selectedExtraLandmark.z
+        ),
+      }
+    );
+    if (vp) {
+      setCameraGoal({
+        token: nextToken(),
+        position: vp.position,
+        target: vp.target,
+        preserveDirection: false,
+        speed: 4.2,
+      });
+      return;
+    }
+
     setCameraGoal({
       token: nextToken(),
       position: new THREE.Vector3(
@@ -611,7 +696,8 @@ export function CampusMap({
           viewMode,
           metricsRef.current,
           streetEyeHeight,
-          nextToken()
+          nextToken(),
+          roadGraphRef.current
         )
       );
     },
@@ -734,11 +820,13 @@ export function CampusMap({
     });
   }, [activeRoute, startBuilding, streetEyeHeight]);
 
-  // Jump straight to Street View standing in front of a specific building
+  // Jump straight to Street View on the nearest road facing a specific building
   const handleJumpToStreet = useCallback(
     (building: ResolvedBuilding) => {
       setSelectedBuilding(building);
       setViewMode('street');
+      setTransitOpen(false);
+      setNavigatorOpen(false);
       if (!metricsRef.current) return;
 
       setCameraGoal(
@@ -747,7 +835,8 @@ export function CampusMap({
           'street',
           metricsRef.current,
           streetEyeHeight,
-          nextToken()
+          nextToken(),
+          roadGraphRef.current
         )
       );
     },
@@ -771,7 +860,8 @@ export function CampusMap({
               'aerial',
               metrics,
               streetEyeHeight,
-              nextToken()
+              nextToken(),
+              roadGraphRef.current
             )
           );
         } else {
@@ -780,6 +870,10 @@ export function CampusMap({
         return;
       }
 
+      // Entering Street View: ALWAYS snap onto a real open road (never inside a building!)
+      setTransitOpen(false);
+      setNavigatorOpen(false);
+
       if (selectedBuilding) {
         setCameraGoal(
           getBuildingFocusGoal(
@@ -787,26 +881,43 @@ export function CampusMap({
             'street',
             metrics,
             streetEyeHeight,
-            nextToken()
+            nextToken(),
+            roadGraphRef.current
           )
         );
       } else {
-        const offset = Math.min(40, metrics.radius * 0.14);
-        setCameraGoal({
-          token: nextToken(),
-          position: new THREE.Vector3(
-            metrics.center.x + offset * 0.3,
-            metrics.groundY + streetEyeHeight,
-            metrics.center.z + offset
-          ),
-          target: new THREE.Vector3(
-            metrics.center.x,
-            metrics.groundY + streetEyeHeight + 1.2,
-            metrics.center.z
-          ),
-          preserveDirection: false,
-          speed: 3.6,
-        });
+        const vp = findRoadViewpoint(
+          roadGraphRef.current,
+          metrics.center.x,
+          metrics.center.z,
+          streetEyeHeight
+        );
+        if (vp) {
+          setCameraGoal({
+            token: nextToken(),
+            position: vp.position,
+            target: vp.target,
+            preserveDirection: false,
+            speed: 3.8,
+          });
+        } else {
+          const offset = Math.min(40, metrics.radius * 0.14);
+          setCameraGoal({
+            token: nextToken(),
+            position: new THREE.Vector3(
+              metrics.center.x + offset * 0.3,
+              metrics.groundY + streetEyeHeight,
+              metrics.center.z + offset
+            ),
+            target: new THREE.Vector3(
+              metrics.center.x,
+              metrics.groundY + streetEyeHeight + 1.2,
+              metrics.center.z
+            ),
+            preserveDirection: false,
+            speed: 3.6,
+          });
+        }
       }
     },
     [viewMode, selectedBuilding, streetEyeHeight]
@@ -827,18 +938,27 @@ export function CampusMap({
         return;
       }
 
+      // In Street View, click-to-glide strictly stays on actual roads!
+      const roadGraph = roadGraphRef.current;
+      let glidePos = new THREE.Vector3(point.x, point.y + streetEyeHeight, point.z);
+      if (roadGraph.nodes.length > 0) {
+        if (roadGraph.isPointOnRoad(point.x, point.z, 1.5)) {
+          glidePos.set(point.x, roadGraph.roadY + streetEyeHeight, point.z);
+        } else {
+          const snap = snapToNearestRoad(roadGraph, point.x, point.z);
+          if (!snap) return;
+          glidePos.set(snap.position.x, roadGraph.roadY + streetEyeHeight, snap.position.z);
+        }
+      }
+
       const token = nextToken();
       setGlideMarker({
         token,
-        position: point.clone(),
+        position: new THREE.Vector3(glidePos.x, roadGraph.roadY || point.y, glidePos.z),
       });
       setCameraGoal({
         token,
-        position: new THREE.Vector3(
-          point.x,
-          point.y + streetEyeHeight,
-          point.z
-        ),
+        position: glidePos,
         preserveDirection: true,
         speed: 4.5,
       });

@@ -12,7 +12,7 @@ export function CampusMapPage() {
       title="IIT Madras GridView"
       initialViewMode="aerial"
       streetEyeHeight={2.2}
-      className="h-screen w-screen"
+      className="h-[100dvh] w-screen"
     />
   );
 }

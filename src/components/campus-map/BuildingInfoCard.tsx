@@ -27,7 +27,7 @@ export function BuildingInfoCard({
   if (!building) return null;
 
   return (
-    <div className="fixed left-4 top-20 z-20 w-68 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-700/60 bg-slate-900/90 p-4 shadow-2xl shadow-slate-950/70 backdrop-blur-md lg:bottom-5 lg:top-auto lg:w-72">
+    <div className="fixed inset-x-3 bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] z-20 rounded-2xl border border-slate-700/60 bg-slate-900/92 p-3.5 shadow-2xl shadow-slate-950/70 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-4 sm:top-20 sm:w-68 sm:p-4 lg:bottom-5 lg:top-auto lg:w-72">
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">

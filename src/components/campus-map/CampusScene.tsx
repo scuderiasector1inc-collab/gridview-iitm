@@ -543,6 +543,7 @@ export function CampusScene({
         cameraGoal={cameraGoal}
         streetEyeHeight={streetEyeHeight}
         walkableMeshes={analysis.walkableMeshes}
+        roadGraph={analysis.roadGraph}
         onGoalComplete={onGoalComplete}
       />
     </>

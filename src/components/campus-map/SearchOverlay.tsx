@@ -124,9 +124,12 @@ export function SearchOverlay({
   };
 
   return (
-    <div ref={containerRef} className="fixed right-4 top-4 z-30 w-56 sm:w-72">
+    <div
+      ref={containerRef}
+      className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-30 w-[calc(100vw-11.75rem)] max-w-[14rem] sm:right-4 sm:top-4 sm:w-72 sm:max-w-none"
+    >
       <div className="relative flex items-center rounded-xl border border-slate-700/60 bg-slate-900/85 shadow-lg shadow-slate-950/50 backdrop-blur-md transition-colors focus-within:border-sky-400/70 focus-within:ring-2 focus-within:ring-sky-500/20">
-        <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-slate-400" />
+        <Search className="pointer-events-none ml-2.5 h-3.5 w-3.5 shrink-0 text-slate-400 sm:ml-3 sm:h-4 sm:w-4" />
         <input
           ref={inputRef}
           type="text"
@@ -137,9 +140,9 @@ export function SearchOverlay({
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Search Mandakini, NAC-1..."
+          placeholder="Search campus..."
           aria-label="Search campus buildings"
-          className="w-full bg-transparent px-2.5 py-2.5 text-xs font-medium text-slate-100 placeholder-slate-400 focus:outline-none"
+          className="w-full bg-transparent px-2 py-2 text-xs font-medium text-slate-100 placeholder-slate-400 focus:outline-none sm:px-2.5 sm:py-2.5"
         />
         {query ? (
           <button

@@ -40,7 +40,7 @@ export function StopInfoCard({
   const Icon = badge.icon;
 
   return (
-    <div className="fixed left-4 top-20 z-20 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-700/70 bg-slate-900/92 p-4 shadow-2xl shadow-slate-950/75 backdrop-blur-md lg:bottom-5 lg:top-auto">
+    <div className="fixed inset-x-3 bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] z-20 rounded-2xl border border-slate-700/70 bg-slate-900/94 p-3.5 shadow-2xl shadow-slate-950/75 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-4 sm:top-20 sm:w-72 sm:p-4 lg:bottom-5 lg:top-auto">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <span className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${badge.cls}`}>
@@ -144,7 +144,7 @@ export function ExtraLandmarkInfoCard({
   if (!landmark) return null;
 
   return (
-    <div className="fixed left-4 top-20 z-20 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-700/70 bg-slate-900/92 p-4 shadow-2xl shadow-slate-950/75 backdrop-blur-md lg:bottom-5 lg:top-auto">
+    <div className="fixed inset-x-3 bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] z-20 rounded-2xl border border-slate-700/70 bg-slate-900/94 p-3.5 shadow-2xl shadow-slate-950/75 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:left-4 sm:top-20 sm:w-72 sm:p-4 lg:bottom-5 lg:top-auto">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <span className="inline-flex items-center gap-1 rounded-md border border-sky-400/40 bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">

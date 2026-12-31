@@ -45,17 +45,17 @@ export function CampusControlsHUD({
   return (
     <>
       {/* Top-left minimal title box */}
-      <div className="pointer-events-none fixed left-4 top-4 z-20">
-        <div className="rounded-xl border border-slate-700/60 bg-slate-900/85 px-3.5 py-2 shadow-lg shadow-slate-950/50 backdrop-blur-md">
-          <h1 className="text-sm font-bold tracking-wide text-slate-100">
+      <div className="pointer-events-none fixed left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-20 sm:left-4 sm:top-4">
+        <div className="rounded-xl border border-slate-700/60 bg-slate-900/85 px-2.5 py-2 shadow-lg shadow-slate-950/50 backdrop-blur-md sm:px-3.5">
+          <h1 className="whitespace-nowrap text-xs font-bold tracking-wide text-slate-100 sm:text-sm">
             {title}
           </h1>
         </div>
       </div>
 
-      {/* Bottom-center floating View Mode + Names Toggle + Navigate pill */}
-      <div className="pointer-events-none fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 px-2">
-        <div className="pointer-events-auto flex items-center gap-1 rounded-2xl border border-slate-700/60 bg-slate-900/88 p-1.5 shadow-2xl shadow-slate-950/60 backdrop-blur-md">
+      {/* Bottom-center floating View Mode + Names Toggle + Navigate + Buses + Stops pill */}
+      <div className="pointer-events-none fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-20 flex w-full max-w-[calc(100vw-1rem)] -translate-x-1/2 flex-col items-center gap-2 sm:bottom-4 sm:w-auto">
+        <div className="no-scrollbar pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-slate-700/60 bg-slate-900/90 p-1.5 shadow-2xl shadow-slate-950/60 backdrop-blur-md">
           <button
             type="button"
             onClick={() => onChangeViewMode('aerial')}
@@ -88,14 +88,15 @@ export function CampusControlsHUD({
           <button
             type="button"
             onClick={() => onChangeLabelMode(namesOn ? 'off' : 'major')}
-            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-xs font-semibold tracking-wide transition-all sm:px-3 cursor-pointer ${
               namesOn
                 ? 'bg-slate-800 text-sky-300 ring-1 ring-sky-400/40 hover:bg-slate-700'
                 : 'text-slate-400 hover:bg-slate-800/80 hover:text-slate-200'
             }`}
           >
             <Tag className="h-3.5 w-3.5 shrink-0" />
-            <span>Names: {namesOn ? 'ON' : 'OFF'}</span>
+            <span className="sm:hidden">{namesOn ? 'ON' : 'OFF'}</span>
+            <span className="hidden sm:inline">Names: {namesOn ? 'ON' : 'OFF'}</span>
           </button>
 
           {/* Optional Major / All switch when labels are ON */}
@@ -154,14 +155,14 @@ export function CampusControlsHUD({
             type="button"
             onClick={onToggleStops}
             title={stopsVisible ? 'Hide official bus & E-cart stops' : 'Show official bus & E-cart stops'}
-            className={`hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-xl px-2.5 py-2 text-[11px] font-semibold transition-all sm:flex cursor-pointer ${
+            className={`flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl px-2.5 py-2 text-[11px] font-semibold transition-all cursor-pointer ${
               stopsVisible
                 ? 'bg-slate-800 text-amber-300 ring-1 ring-amber-400/35 hover:bg-slate-700'
                 : 'text-slate-400 hover:bg-slate-800/80 hover:text-slate-200'
             }`}
           >
             <MapPin className="h-3.5 w-3.5 shrink-0" />
-            <span>Stops</span>
+            <span className="hidden sm:inline">Stops</span>
           </button>
 
           <button
