@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   ArrowUpDown,
   Bike,
-  Compass,
+  Bus,
   Crosshair,
   Eye,
   Flag,
@@ -10,10 +10,10 @@ import {
   Loader2,
   LocateFixed,
   MapPin,
-  Navigation,
   X,
 } from 'lucide-react';
 import type { RouteResult } from './navigation';
+import type { TransitItinerary } from './transitPlanner';
 import type { ResolvedBuilding, TravelMode } from './types';
 
 interface NavigationPanelProps {
@@ -22,6 +22,7 @@ interface NavigationPanelProps {
   travelMode: TravelMode;
   walkRoute: RouteResult | null;
   cycleRoute: RouteResult | null;
+  transitItinerary: TransitItinerary | null;
   startBuilding: ResolvedBuilding | null;
   startCustomPoint: { label: string } | null;
   destinationBuilding: ResolvedBuilding | null;
@@ -41,11 +42,9 @@ interface NavigationPanelProps {
 }
 
 /**
- * Compact dark-mode Google Maps-style Campus Navigation panel supporting:
- * - **Walk** (takes narrow footpath shortcuts) vs **Cycle** (prefers wide main roads/avenues)
- * - Side-by-side live ETA badges for both modes
- * - Browser Geolocation API ("Use My GPS") with graceful off-campus fallback
- * - Manual start building picker or "Pick on Map" placement
+ * Restrained monochrome dark-mode Campus Navigator (`#0B0F17/90`, `border-white/[0.08]`)
+ * with Google Maps-style `Walk | Cycle | Transit` segmented tabs and a compact
+ * 3-step vertical timeline for Walk -> Bus `[PLATE]` -> Walk routes.
  */
 export function NavigationPanel({
   isOpen,
@@ -53,6 +52,7 @@ export function NavigationPanel({
   travelMode,
   walkRoute,
   cycleRoute,
+  transitItinerary,
   startBuilding,
   startCustomPoint,
   destinationBuilding,
@@ -98,137 +98,115 @@ export function NavigationPanel({
     ? startCustomPoint.label
     : startBuilding?.name ?? '';
 
-  const gpsToneClass =
-    gpsTone === 'success'
-      ? 'border-emerald-500/35 bg-emerald-950/50 text-emerald-300'
-      : gpsTone === 'warning'
-        ? 'border-amber-500/35 bg-amber-950/50 text-amber-200'
-        : 'border-slate-700/60 bg-slate-950/50 text-slate-300';
-
-  const isCycle = travelMode === 'cycle';
+  const modeTabs: Array<{
+    id: TravelMode;
+    label: string;
+    icon: typeof Footprints;
+    eta: number | null;
+  }> = [
+    { id: 'walk', label: 'Walk', icon: Footprints, eta: walkRoute?.etaMinutes ?? null },
+    { id: 'cycle', label: 'Cycle', icon: Bike, eta: cycleRoute?.etaMinutes ?? null },
+    { id: 'transit', label: 'Transit', icon: Bus, eta: transitItinerary?.totalMinutes ?? null },
+  ];
 
   return (
-    <div className="campus-scroll fixed inset-x-3 bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] z-30 max-h-[56dvh] overflow-y-auto rounded-2xl border border-slate-700/70 bg-slate-900/94 p-3.5 shadow-2xl shadow-slate-950/80 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-[4.25rem] sm:max-h-[calc(100dvh-9rem)] sm:w-80 sm:p-4">
+    <div className="campus-scroll fixed inset-x-3 bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+4.25rem))] z-30 max-h-[58dvh] overflow-y-auto rounded-xl border border-white/[0.08] bg-[#0B0F17]/90 p-3.5 shadow-2xl shadow-black/50 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-[4.25rem] sm:max-h-[calc(100dvh-8.5rem)] sm:w-80 sm:p-4">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div
-            className={`flex h-7 w-7 items-center justify-center rounded-lg ring-1 ${
-              isCycle
-                ? 'bg-sky-500/15 text-sky-400 ring-sky-400/30'
-                : 'bg-emerald-500/15 text-emerald-400 ring-emerald-400/30'
-            }`}
-          >
-            <Navigation className="h-3.5 w-3.5" />
-          </div>
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-100">
-              Campus Navigator
-            </h2>
-            <p className="text-[10px] text-slate-400">
-              {isCycle ? 'Wide campus roads · Avoids narrow paths' : 'All paths & pedestrian shortcuts'}
-            </p>
-          </div>
-        </div>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
+          Directions
+        </h2>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close navigator"
-          className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white cursor-pointer"
+          aria-label="Close directions"
+          className="rounded-md p-1 text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-[#F8FAFC] cursor-pointer"
         >
-          <X className="h-4 w-4" />
+          <X size={16} strokeWidth={1.75} />
         </button>
       </div>
 
-      {/* Google Maps-style Travel Mode tabs (Walk vs Cycle with live ETAs) */}
-      <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-xl border border-slate-800 bg-slate-950/75 p-1">
-        <button
-          type="button"
-          onClick={() => onChangeTravelMode('walk')}
-          className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold transition-all cursor-pointer ${
-            !isCycle
-              ? 'bg-emerald-500 text-slate-950 shadow-sm shadow-emerald-400/30'
-              : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
-          }`}
-        >
-          <Footprints className="h-3.5 w-3.5 shrink-0" />
-          <span>Walk</span>
-          {walkRoute && (
-            <span
-              className={`ml-0.5 rounded px-1 py-0.5 text-[10px] font-bold tabular-nums ${
-                !isCycle ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-300'
+      {/* 3-Tab Segmented Switcher: Walk | Cycle | Transit */}
+      <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg border border-white/[0.08] bg-white/[0.03] p-1">
+        {modeTabs.map(({ id, label, icon: Icon, eta }) => {
+          const active = travelMode === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onChangeTravelMode(id)}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-md px-1.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                active
+                  ? 'bg-[#F8FAFC] text-[#0B0F17] shadow-sm'
+                  : 'text-[#94A3B8] hover:bg-white/5 hover:text-[#F8FAFC]'
               }`}
             >
-              {walkRoute.etaMinutes}m
-            </span>
-          )}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onChangeTravelMode('cycle')}
-          className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold transition-all cursor-pointer ${
-            isCycle
-              ? 'bg-sky-500 text-slate-950 shadow-sm shadow-sky-400/30'
-              : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
-          }`}
-        >
-          <Bike className="h-3.5 w-3.5 shrink-0" />
-          <span>Cycle</span>
-          {cycleRoute && (
-            <span
-              className={`ml-0.5 rounded px-1 py-0.5 text-[10px] font-bold tabular-nums ${
-                isCycle ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-300'
-              }`}
-            >
-              {cycleRoute.etaMinutes}m
-            </span>
-          )}
-        </button>
+              <div className="flex items-center gap-1">
+                <Icon size={14} strokeWidth={1.75} />
+                <span>{label}</span>
+              </div>
+              {eta !== null && (
+                <span
+                  className={`tabular-nums text-[10px] ${
+                    active ? 'text-[#0B0F17]/75' : 'text-[#94A3B8]/80'
+                  }`}
+                >
+                  {eta} min
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
 
-      {/* GPS + Map-Pick quick actions */}
-      <div className="mt-2.5 flex gap-1.5">
+      {/* GPS + Map-Pick buttons */}
+      <div className="mt-2.5 grid grid-cols-2 gap-1.5">
         <button
           type="button"
           onClick={onUseGPS}
           disabled={gpsLoading}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/90 px-2.5 py-1.5 text-[11px] font-semibold text-sky-300 transition-colors hover:border-sky-400/50 hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
+          className="flex items-center justify-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] transition-colors hover:bg-white/[0.08] disabled:opacity-50 cursor-pointer"
         >
           {gpsLoading ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <Loader2 size={14} strokeWidth={1.75} className="animate-spin" />
           ) : (
-            <LocateFixed className="h-3.5 w-3.5" />
+            <LocateFixed size={14} strokeWidth={1.75} className="text-[#94A3B8]" />
           )}
-          <span>{gpsLoading ? 'Locating...' : 'Use My GPS'}</span>
+          <span>{gpsLoading ? 'Locating...' : 'Use GPS'}</span>
         </button>
 
         <button
           type="button"
           onClick={onTogglePickStartOnMap}
-          className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+          className={`flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
             isPickingStartOnMap
-              ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-              : 'border-slate-700 bg-slate-800/80 text-slate-200 hover:border-slate-600 hover:bg-slate-800'
+              ? 'border-[#F8FAFC]/40 bg-[#F8FAFC] text-[#0B0F17]'
+              : 'border-white/[0.08] bg-white/[0.04] text-[#F8FAFC] hover:bg-white/[0.08]'
           }`}
         >
-          <Crosshair className="h-3.5 w-3.5" />
-          <span>{isPickingStartOnMap ? 'Click Ground...' : 'Pick on Map'}</span>
+          <Crosshair size={14} strokeWidth={1.75} className={isPickingStartOnMap ? '' : 'text-[#94A3B8]'} />
+          <span>{isPickingStartOnMap ? 'Tap Map...' : 'Pick Start'}</span>
         </button>
       </div>
 
-      {/* GPS status notice */}
+      {/* Status notice */}
       {gpsMessage && (
-        <div className={`mt-2 rounded-xl border px-2.5 py-1.5 text-[11px] leading-snug ${gpsToneClass}`}>
+        <div
+          className={`mt-2 rounded-md border px-2.5 py-1.5 text-[11px] leading-snug ${
+            gpsTone === 'success'
+              ? 'border-white/15 bg-white/[0.06] text-[#F8FAFC]'
+              : 'border-white/[0.08] bg-white/[0.03] text-[#94A3B8]'
+          }`}
+        >
           {gpsMessage}
         </div>
       )}
 
-      {/* From / To inputs */}
-      <div className="relative mt-2.5 space-y-2">
+      {/* From / To Inputs */}
+      <div className="relative mt-2.5 space-y-1.5">
         <div className="relative">
-          <div className="flex items-center rounded-xl border border-slate-700/70 bg-slate-950/70 px-2.5 py-2 focus-within:border-sky-400/70">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+          <div className="flex items-center rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-2 focus-within:border-white/25">
+            <MapPin size={15} strokeWidth={1.75} className="shrink-0 text-[#94A3B8]" />
             <input
               type="text"
               value={openDropdown === 'start' ? startQuery : startDisplay}
@@ -241,7 +219,7 @@ export function NavigationPanel({
                 setOpenDropdown('start');
               }}
               placeholder="Starting point..."
-              className="w-full bg-transparent px-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none"
+              className="w-full bg-transparent px-2 text-xs text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none"
             />
             {(startBuilding || startCustomPoint) && (
               <button
@@ -250,16 +228,16 @@ export function NavigationPanel({
                   onSelectStartBuilding(null);
                   setStartQuery('');
                 }}
-                className="text-slate-500 hover:text-slate-200 cursor-pointer"
+                className="text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
                 aria-label="Clear start"
               >
-                <X className="h-3 w-3" />
+                <X size={13} strokeWidth={1.75} />
               </button>
             )}
           </div>
 
           {openDropdown === 'start' && (
-            <div className="campus-scroll absolute left-0 right-0 top-full z-40 mt-1 max-h-44 overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-xl">
+            <div className="campus-scroll absolute left-0 right-0 top-full z-40 mt-1 max-h-44 overflow-y-auto rounded-lg border border-white/[0.08] bg-[#0B0F17]/95 p-1 shadow-xl backdrop-blur-md">
               {startMatches.map((b) => (
                 <button
                   key={b.id}
@@ -269,10 +247,12 @@ export function NavigationPanel({
                     setStartQuery('');
                     setOpenDropdown(null);
                   }}
-                  className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs text-slate-200 hover:bg-slate-800 cursor-pointer"
+                  className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-[#F8FAFC] hover:bg-white/10 cursor-pointer"
                 >
-                  <span className="truncate font-medium">{b.name}</span>
-                  <span className="ml-2 shrink-0 text-[10px] text-slate-400">{b.category}</span>
+                  <span className="truncate">{b.name}</span>
+                  <span className="ml-2 shrink-0 text-[10px] uppercase tracking-wider text-[#94A3B8]">
+                    {b.category}
+                  </span>
                 </button>
               ))}
             </div>
@@ -280,8 +260,8 @@ export function NavigationPanel({
         </div>
 
         <div className="relative">
-          <div className="flex items-center rounded-xl border border-slate-700/70 bg-slate-950/70 px-2.5 py-2 focus-within:border-emerald-400/70">
-            <Flag className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+          <div className="flex items-center rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-2 focus-within:border-white/25">
+            <Flag size={15} strokeWidth={1.75} className="shrink-0 text-[#F8FAFC]" />
             <input
               type="text"
               value={openDropdown === 'dest' ? destQuery : destinationBuilding?.name ?? ''}
@@ -293,8 +273,8 @@ export function NavigationPanel({
                 setDestQuery(e.target.value);
                 setOpenDropdown('dest');
               }}
-              placeholder="Destination building..."
-              className="w-full bg-transparent px-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none"
+              placeholder="Destination..."
+              className="w-full bg-transparent px-2 text-xs text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none"
             />
             {destinationBuilding && (
               <button
@@ -303,16 +283,16 @@ export function NavigationPanel({
                   onSelectDestination(null);
                   setDestQuery('');
                 }}
-                className="text-slate-500 hover:text-slate-200 cursor-pointer"
+                className="text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
                 aria-label="Clear destination"
               >
-                <X className="h-3 w-3" />
+                <X size={13} strokeWidth={1.75} />
               </button>
             )}
           </div>
 
           {openDropdown === 'dest' && (
-            <div className="campus-scroll absolute left-0 right-0 top-full z-40 mt-1 max-h-44 overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-xl">
+            <div className="campus-scroll absolute left-0 right-0 top-full z-40 mt-1 max-h-44 overflow-y-auto rounded-lg border border-white/[0.08] bg-[#0B0F17]/95 p-1 shadow-xl backdrop-blur-md">
               {destMatches.map((b) => (
                 <button
                   key={b.id}
@@ -322,10 +302,12 @@ export function NavigationPanel({
                     setDestQuery('');
                     setOpenDropdown(null);
                   }}
-                  className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs text-slate-200 hover:bg-slate-800 cursor-pointer"
+                  className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-[#F8FAFC] hover:bg-white/10 cursor-pointer"
                 >
-                  <span className="truncate font-medium">{b.name}</span>
-                  <span className="ml-2 shrink-0 text-[10px] text-slate-400">{b.category}</span>
+                  <span className="truncate">{b.name}</span>
+                  <span className="ml-2 shrink-0 text-[10px] uppercase tracking-wider text-[#94A3B8]">
+                    {b.category}
+                  </span>
                 </button>
               ))}
             </div>
@@ -336,52 +318,169 @@ export function NavigationPanel({
           type="button"
           onClick={onSwap}
           title="Swap start and destination"
-          className="absolute -right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-slate-700 bg-slate-800 text-slate-300 shadow hover:border-sky-400/50 hover:text-white cursor-pointer"
+          className="absolute -right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md border border-white/10 bg-[#0B0F17] text-[#94A3B8] transition-colors hover:bg-white/10 hover:text-[#F8FAFC] cursor-pointer"
         >
-          <ArrowUpDown className="h-3 w-3" />
+          <ArrowUpDown size={13} strokeWidth={1.75} />
         </button>
       </div>
 
-      {/* Route Summary */}
-      {activeRoute && (
-        <div
-          className={`mt-3 rounded-xl border p-3 ${
-            isCycle
-              ? 'border-sky-500/35 bg-sky-950/35'
-              : 'border-emerald-500/35 bg-emerald-950/35'
-          }`}
-        >
+      {/* TRANSIT MODE: 3-Step Vertical Timeline */}
+      {travelMode === 'transit' && transitItinerary && (
+        <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.03] p-3">
+          <div className="flex items-baseline justify-between gap-2">
+            <div className="tabular-nums text-lg font-semibold tracking-tight text-[#F8FAFC]">
+              {transitItinerary.totalMinutes} min
+            </div>
+            <span className="tabular-nums text-[11px] text-[#94A3B8]">
+              {transitItinerary.totalMeters} m total
+            </span>
+          </div>
+
+          {transitItinerary.isWalkingFaster && (
+            <div className="mt-2 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-[11px] text-[#94A3B8]">
+              Walking directly is faster (
+              <span className="tabular-nums text-[#F8FAFC]">
+                {transitItinerary.walkDirectMinutes} min
+              </span>
+              ).
+            </div>
+          )}
+
+          {/* Compact 3-Step Vertical Timeline */}
+          <div className="mt-3 space-y-0">
+            {/* Step 1: Walk to boarding stop */}
+            <div className="relative flex gap-2.5 pb-3">
+              <div className="flex flex-col items-center">
+                <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#94A3B8]">
+                  <Footprints size={11} strokeWidth={1.75} />
+                </div>
+                <div className="mt-1 w-px flex-1 border-l border-dashed border-white/20" />
+              </div>
+              <div className="min-w-0 flex-1 pt-0.5">
+                <div className="text-xs font-medium text-[#F8FAFC]">
+                  Walk to {transitItinerary.boardingStop.shortName}
+                </div>
+                <div className="mt-0.5 tabular-nums text-[11px] text-[#94A3B8]">
+                  {transitItinerary.walkToStop.distanceMeters} m ·{' '}
+                  {transitItinerary.walkToStop.etaMinutes} min
+                </div>
+              </div>
+            </div>
+
+            {/* Step 2: Board Bus / E-Cart with real monospace plate badge */}
+            <div className="relative flex gap-2.5 pb-3">
+              <div className="flex flex-col items-center">
+                <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-blue-400/40 bg-blue-500/15 text-blue-300">
+                  <Bus size={11} strokeWidth={1.75} />
+                </div>
+                <div className="mt-1 w-px flex-1 bg-blue-400/40" />
+              </div>
+              <div className="min-w-0 flex-1 pt-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-medium text-[#F8FAFC]">
+                    Board {transitItinerary.vehicleKind === 'BUS' ? 'bus' : 'E-cart'}
+                  </span>
+                  {transitItinerary.liveVehicle?.vehicleNo ? (
+                    <span className="rounded border border-white/15 bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wide text-[#F8FAFC]">
+                      {transitItinerary.liveVehicle.vehicleNo}
+                    </span>
+                  ) : (
+                    <span className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-[#94A3B8]">
+                      No live plate
+                    </span>
+                  )}
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#94A3B8]">
+                  {transitItinerary.routeLabel} ·{' '}
+                  <span className="tabular-nums">
+                    {transitItinerary.waitMinutes === 0
+                      ? 'Arriving now'
+                      : `ETA ~${transitItinerary.waitMinutes} min`}
+                  </span>
+                </div>
+                <div className="mt-0.5 tabular-nums text-[11px] text-[#94A3B8]">
+                  Ride {transitItinerary.stopsCount}{' '}
+                  {transitItinerary.stopsCount === 1 ? 'stop' : 'stops'} to{' '}
+                  <span className="text-[#F8FAFC]">
+                    {transitItinerary.alightingStop.shortName}
+                  </span>{' '}
+                  ({transitItinerary.busRide.etaMinutes} min)
+                </div>
+              </div>
+            </div>
+
+            {/* Step 3: Walk to destination */}
+            <div className="relative flex gap-2.5">
+              <div className="flex flex-col items-center">
+                <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#94A3B8]">
+                  <Flag size={11} strokeWidth={1.75} />
+                </div>
+              </div>
+              <div className="min-w-0 flex-1 pt-0.5">
+                <div className="truncate text-xs font-medium text-[#F8FAFC]">
+                  Walk to {destinationBuilding?.name ?? 'destination'}
+                </div>
+                <div className="mt-0.5 tabular-nums text-[11px] text-[#94A3B8]">
+                  {transitItinerary.walkFromStop.distanceMeters} m ·{' '}
+                  {transitItinerary.walkFromStop.etaMinutes} min
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 flex gap-1.5">
+            <button
+              type="button"
+              onClick={onWalkRouteInStreetView}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0B0F17] transition-opacity hover:opacity-90 cursor-pointer"
+            >
+              <Eye size={14} strokeWidth={1.75} />
+              <span>Preview Street View</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClearRoute}
+              className="rounded-md border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-white/[0.08] hover:text-[#F8FAFC] cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* TRANSIT MODE fallback when no pair selected or stops unavailable */}
+      {travelMode === 'transit' && !transitItinerary && destinationBuilding && (
+        <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[11px] text-[#94A3B8]">
+          Select both a starting point and destination to find the best bus/E-cart route.
+        </div>
+      )}
+
+      {/* WALK / CYCLE Summary */}
+      {travelMode !== 'transit' && activeRoute && (
+        <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.03] p-3">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <div
-                className={`text-lg font-bold leading-none ${
-                  isCycle ? 'text-sky-300' : 'text-emerald-300'
-                }`}
-              >
-                {activeRoute.etaMinutes} min {isCycle ? 'cycle' : 'walk'}
+              <div className="tabular-nums text-lg font-semibold leading-none tracking-tight text-[#F8FAFC]">
+                {activeRoute.etaMinutes} min{' '}
+                <span className="text-xs font-normal text-[#94A3B8]">
+                  {travelMode === 'cycle' ? 'cycle' : 'walk'}
+                </span>
               </div>
-              <div className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-slate-300">
+              <div className="mt-1.5 flex items-center gap-1.5 tabular-nums text-[11px] text-[#94A3B8]">
                 <span>{activeRoute.distanceMeters} m</span>
-                <span className="text-slate-600">·</span>
-                <Compass className="h-3 w-3 text-sky-400" />
+                <span className="text-white/20">·</span>
                 <span>Head {activeRoute.bearingLabel}</span>
               </div>
             </div>
-            <span
-              className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
-                isCycle
-                  ? 'bg-sky-500/15 text-sky-300'
-                  : 'bg-emerald-500/15 text-emerald-300'
-              }`}
-            >
+            <span className="shrink-0 rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[#94A3B8]">
               {!activeRoute.usedRoadNetwork
                 ? 'Direct'
-                : isCycle
+                : travelMode === 'cycle'
                   ? activeRoute.mainRoadRatio >= 0.65
                     ? 'Main Roads'
                     : 'Bike Route'
                   : activeRoute.usesShortcuts
-                    ? 'Uses Shortcuts'
+                    ? 'Shortcuts'
                     : 'Via Roads'}
             </span>
           </div>
@@ -390,19 +489,15 @@ export function NavigationPanel({
             <button
               type="button"
               onClick={onWalkRouteInStreetView}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-950 transition-colors cursor-pointer ${
-                isCycle
-                  ? 'bg-sky-500 hover:bg-sky-400'
-                  : 'bg-emerald-500 hover:bg-emerald-400'
-              }`}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0B0F17] transition-opacity hover:opacity-90 cursor-pointer"
             >
-              <Eye className="h-3.5 w-3.5" />
-              <span>{isCycle ? 'Preview Ride' : 'Walk Route'}</span>
+              <Eye size={14} strokeWidth={1.75} />
+              <span>{travelMode === 'cycle' ? 'Preview Ride' : 'Walk Route'}</span>
             </button>
             <button
               type="button"
               onClick={onClearRoute}
-              className="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-slate-800 cursor-pointer"
+              className="rounded-md border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#94A3B8] transition-colors hover:bg-white/[0.08] hover:text-[#F8FAFC] cursor-pointer"
             >
               Clear
             </button>

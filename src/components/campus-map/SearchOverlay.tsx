@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Building2, Search, X } from 'lucide-react';
-import { formatHeight, formatLevels, getCategoryBadgeClass } from './metadata';
+import { formatHeight, formatLevels } from './metadata';
 import type { ResolvedBuilding } from './types';
 
 interface SearchOverlayProps {
@@ -11,8 +11,8 @@ interface SearchOverlayProps {
 }
 
 /**
- * Compact top-right search bar overlay to jump directly to any named building
- * (e.g., Mandakini, NAC-1, Himalaya Mess).
+ * Minimal dark-mode top-right search bar (`#0B0F17/90`, `border-white/[0.08]`)
+ * with keyboard navigation (`/` to focus, arrows, Enter, Esc).
  */
 export function SearchOverlay({
   buildings,
@@ -29,7 +29,6 @@ export function SearchOverlay({
   const results = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     if (!trimmed) {
-      // Show top major landmarks/hostels/academic blocks when focused with empty query
       return [...buildings]
         .sort((a, b) => b.labelPriority - a.labelPriority)
         .slice(0, 8);
@@ -49,12 +48,10 @@ export function SearchOverlay({
       .slice(0, 12);
   }, [buildings, query]);
 
-  // Reset highlighted dropdown row when query changes
   useEffect(() => {
     setActiveIndex(0);
   }, [query]);
 
-  // Clear input when user hits Reset camera
   useEffect(() => {
     if (resetSignal > 0) {
       setQuery('');
@@ -62,13 +59,9 @@ export function SearchOverlay({
     }
   }, [resetSignal]);
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
@@ -76,7 +69,6 @@ export function SearchOverlay({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Global "/" shortcut to focus building search quickly
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (
@@ -128,8 +120,8 @@ export function SearchOverlay({
       ref={containerRef}
       className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-30 w-[calc(100vw-11.75rem)] max-w-[14rem] sm:right-4 sm:top-4 sm:w-72 sm:max-w-none"
     >
-      <div className="relative flex items-center rounded-xl border border-slate-700/60 bg-slate-900/85 shadow-lg shadow-slate-950/50 backdrop-blur-md transition-colors focus-within:border-sky-400/70 focus-within:ring-2 focus-within:ring-sky-500/20">
-        <Search className="pointer-events-none ml-2.5 h-3.5 w-3.5 shrink-0 text-slate-400 sm:ml-3 sm:h-4 sm:w-4" />
+      <div className="relative flex items-center rounded-lg border border-white/[0.08] bg-[#0B0F17]/90 backdrop-blur-md transition-colors focus-within:border-white/25">
+        <Search size={15} strokeWidth={1.75} className="pointer-events-none ml-3 shrink-0 text-[#94A3B8]" />
         <input
           ref={inputRef}
           type="text"
@@ -142,7 +134,7 @@ export function SearchOverlay({
           onKeyDown={handleKeyDown}
           placeholder="Search campus..."
           aria-label="Search campus buildings"
-          className="w-full bg-transparent px-2 py-2 text-xs font-medium text-slate-100 placeholder-slate-400 focus:outline-none sm:px-2.5 sm:py-2.5"
+          className="w-full bg-transparent px-2.5 py-2 text-xs font-medium text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none sm:py-2.5"
         />
         {query ? (
           <button
@@ -152,34 +144,33 @@ export function SearchOverlay({
               inputRef.current?.focus();
             }}
             aria-label="Clear search"
-            className="mr-2 rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100 cursor-pointer"
+            className="mr-2 rounded-md p-1 text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-[#F8FAFC] cursor-pointer"
           >
-            <X className="h-3.5 w-3.5" />
+            <X size={14} strokeWidth={1.75} />
           </button>
         ) : (
-          <kbd className="mr-2.5 hidden rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline">
+          <kbd className="mr-2.5 hidden rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-[#94A3B8] sm:inline">
             /
           </kbd>
         )}
       </div>
 
-      {/* Dropdown results */}
       {isOpen && (
-        <div className="campus-scroll mt-2 max-h-72 overflow-y-auto rounded-xl border border-slate-700/60 bg-slate-900/92 p-1.5 shadow-2xl shadow-slate-950/70 backdrop-blur-md">
+        <div className="campus-scroll mt-1.5 max-h-72 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#0B0F17]/95 p-1 shadow-2xl shadow-black/50 backdrop-blur-md">
           {results.length === 0 ? (
-            <div className="flex flex-col items-center gap-1 py-6 text-center text-xs text-slate-400">
-              <Building2 className="h-4 w-4 text-slate-500" />
+            <div className="flex flex-col items-center gap-1 py-6 text-center text-xs text-[#94A3B8]">
+              <Building2 size={16} strokeWidth={1.75} className="text-white/30" />
               <span>
                 {buildings.length === 0
-                  ? 'No named buildings loaded yet'
+                  ? 'No locations loaded'
                   : `No matches for "${query}"`}
               </span>
             </div>
           ) : (
             <>
               {!query.trim() && (
-                <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                  Major Campus Locations
+                <div className="px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-wider text-[#94A3B8]/70">
+                  Major Locations
                 </div>
               )}
               {results.map((building, index) => {
@@ -191,33 +182,27 @@ export function SearchOverlay({
                     type="button"
                     onClick={() => handleSelect(building)}
                     onMouseEnter={() => setActiveIndex(index)}
-                    className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-slate-800/90 text-white'
-                        : isSelected
-                          ? 'bg-sky-500/15 text-sky-200'
-                          : 'text-slate-200 hover:bg-slate-800/60'
+                    className={`flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                      isActive || isSelected
+                        ? 'bg-white/10 text-[#F8FAFC]'
+                        : 'text-slate-200 hover:bg-white/5'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-xs font-semibold">
-                        {building.name}
-                      </div>
-                      <div className="mt-0.5 flex items-center gap-2 text-[10px] text-slate-400">
-                        <span>{formatHeight(building.height)}</span>
-                        {building.levels !== null && (
-                          <>
-                            <span className="text-slate-600">·</span>
-                            <span>{formatLevels(building.levels)}</span>
-                          </>
-                        )}
-                      </div>
+                      <div className="truncate text-xs font-medium">{building.name}</div>
+                      {(building.height !== null || building.levels !== null) && (
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] tabular-nums text-[#94A3B8]">
+                          <span>{formatHeight(building.height)}</span>
+                          {building.levels !== null && (
+                            <>
+                              <span className="text-white/20">·</span>
+                              <span>{formatLevels(building.levels)}</span>
+                            </>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    <span
-                      className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${getCategoryBadgeClass(
-                        building.category
-                      )}`}
-                    >
+                    <span className="shrink-0 rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[#94A3B8]">
                       {building.category}
                     </span>
                   </button>

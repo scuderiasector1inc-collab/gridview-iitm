@@ -9,6 +9,7 @@ import { LiveBusesLayer } from './LiveBusesLayer';
 import { analyzeCampusScene, isWalkableMesh } from './metadata';
 import { buildRoadGraph, type RoadGraph, type RouteResult } from './navigation';
 import { RouteOverlay } from './RouteOverlay';
+import type { TransitItinerary } from './transitPlanner';
 import type { ExtraLandmark, OfficialTransitStop } from '../../data/extraLandmarks';
 import type { LiveVehicle, TransitFilter } from './transit';
 import type {
@@ -42,6 +43,7 @@ interface CampusSceneProps {
   navDestinationPosition: THREE.Vector3 | null;
   navDestinationLabel: string;
   activeRoute: RouteResult | null;
+  transitItinerary: TransitItinerary | null;
   transitVisible: boolean;
   transitShowStops: boolean;
   transitFilter: TransitFilter;
@@ -177,6 +179,7 @@ export function CampusScene({
   navDestinationPosition,
   navDestinationLabel,
   activeRoute,
+  transitItinerary,
   transitVisible,
   transitShowStops,
   transitFilter,
@@ -491,6 +494,7 @@ export function CampusScene({
         destinationPosition={navDestinationPosition}
         destinationLabel={navDestinationLabel}
         route={activeRoute}
+        transitItinerary={transitItinerary}
         groundY={groundY}
         isStreetView={viewMode === 'street'}
       />

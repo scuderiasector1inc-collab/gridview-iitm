@@ -18,7 +18,7 @@ export type LabelMode = 'off' | 'major' | 'all';
  * - `'walk'`: Allows all footpaths & narrow shortcuts for shortest walking distance
  * - `'cycle'`: Prefers wider named campus roads & avenues, avoiding narrow footpaths
  */
-export type TravelMode = 'walk' | 'cycle';
+export type TravelMode = 'walk' | 'cycle' | 'transit';
 
 /**
  * Raw metadata record stored per mesh name in `/models/campus_metadata.json`.

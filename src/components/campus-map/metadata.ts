@@ -543,19 +543,8 @@ export function formatLevels(levels: number | null): string {
 }
 
 /**
- * Returns Tailwind badge classes per building category (dark slate theme).
+ * Returns restrained monochrome category badge classes matching the minimal dark UI.
  */
-export function getCategoryBadgeClass(category: BuildingCategory): string {
-  switch (category) {
-    case 'Hostel':
-      return 'bg-sky-500/20 text-sky-300 border-sky-400/40';
-    case 'Academic':
-      return 'bg-amber-500/20 text-amber-300 border-amber-400/40';
-    case 'Mess':
-      return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
-    case 'Landmark':
-      return 'bg-violet-500/20 text-violet-300 border-violet-400/40';
-    default:
-      return 'bg-slate-500/20 text-slate-300 border-slate-400/40';
-  }
+export function getCategoryBadgeClass(_category: BuildingCategory): string {
+  return 'bg-white/5 text-slate-400 border-white/10';
 }

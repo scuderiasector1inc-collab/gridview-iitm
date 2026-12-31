@@ -37,6 +37,7 @@ import {
   type TransitFilter,
 } from './transit';
 import { TransitPanel } from './TransitPanel';
+import { computeTransitItinerary, type TransitItinerary } from './transitPlanner';
 import type {
   CameraGoal,
   CampusMapProps,
@@ -278,22 +279,39 @@ export function CampusMap({
     };
   }, [startCustomPoint, startBuilding, destinationBuilding]);
 
-  const activeRoute = travelMode === 'cycle' ? cycleRoute : walkRoute;
+  const activeRoute =
+    travelMode === 'cycle' ? cycleRoute : travelMode === 'walk' ? walkRoute : null;
+
+  // Compute Google Maps-style Walk -> Bus/E-Cart -> Walk itinerary using live buses & official stops
+  const transitItinerary = useMemo<TransitItinerary | null>(() => {
+    const startPos = startCustomPoint?.position ?? startBuilding?.center ?? null;
+    if (!startPos || !destinationBuilding) return null;
+    return computeTransitItinerary(
+      roadGraphRef.current,
+      startPos,
+      destinationBuilding.center,
+      transitVehicles,
+      walkRoute
+    );
+  }, [startCustomPoint, startBuilding, destinationBuilding, transitVehicles, walkRoute]);
+
+  const activeTransitItinerary = travelMode === 'transit' ? transitItinerary : null;
 
   const navStartPosition = startCustomPoint?.position ?? startBuilding?.center ?? null;
   const navStartLabel = startCustomPoint?.label ?? startBuilding?.name ?? '';
   const navDestinationPosition = destinationBuilding?.labelPosition ?? null;
   const navDestinationLabel = destinationBuilding?.name ?? '';
 
-  // Frame route cleanly when Start/Destination changes (do NOT jump camera when toggling Walk/Cycle)
+  // Frame route cleanly when Start/Destination changes (do NOT jump camera when toggling Walk/Cycle/Transit)
   const routeKey = `${startCustomPoint?.label ?? startBuilding?.id ?? ''}:${destinationBuilding?.id ?? ''}`;
   const lastFramedRouteKeyRef = useRef<string>('');
   useEffect(() => {
-    if (!activeRoute || !metricsRef.current || viewMode !== 'aerial') return;
+    const routeToFrame = activeRoute ?? activeTransitItinerary?.busRide ?? null;
+    if (!routeToFrame || !metricsRef.current || viewMode !== 'aerial') return;
     if (lastFramedRouteKeyRef.current === routeKey) return;
     lastFramedRouteKeyRef.current = routeKey;
-    setCameraGoal(getRouteOverviewGoal(activeRoute, metricsRef.current, nextToken()));
-  }, [activeRoute, viewMode, routeKey]);
+    setCameraGoal(getRouteOverviewGoal(routeToFrame, metricsRef.current, nextToken()));
+  }, [activeRoute, activeTransitItinerary, viewMode, routeKey]);
 
   // Fetch campus_metadata.json on mount
   useEffect(() => {
@@ -785,7 +803,8 @@ export function CampusMap({
 
   // Enter Street View outside the start building footprint on the road facing the path
   const handleWalkRouteInStreetView = useCallback(() => {
-    if (!activeRoute || !metricsRef.current || activeRoute.points.length < 2) return;
+    const targetRoute = activeRoute ?? activeTransitItinerary?.walkToStop ?? activeTransitItinerary?.busRide ?? null;
+    if (!targetRoute || !metricsRef.current || targetRoute.points.length < 2) return;
 
     // Pick the first route point safely outside the start building's bounding box
     const expandedStartBox = startBuilding
@@ -794,8 +813,8 @@ export function CampusMap({
 
     let spawnIdx = 0;
     if (expandedStartBox) {
-      for (let i = 0; i < activeRoute.points.length - 1; i++) {
-        const p = activeRoute.points[i];
+      for (let i = 0; i < targetRoute.points.length - 1; i++) {
+        const p = targetRoute.points[i];
         const testPt = new THREE.Vector3(p.x, startBuilding!.center.y, p.z);
         if (!expandedStartBox.containsPoint(testPt)) {
           spawnIdx = i;
@@ -803,11 +822,11 @@ export function CampusMap({
         }
       }
     } else {
-      spawnIdx = Math.min(1, activeRoute.points.length - 2);
+      spawnIdx = Math.min(1, targetRoute.points.length - 2);
     }
 
-    const p0 = activeRoute.points[spawnIdx];
-    const p1 = activeRoute.points[Math.min(spawnIdx + 4, activeRoute.points.length - 1)];
+    const p0 = targetRoute.points[spawnIdx];
+    const p1 = targetRoute.points[Math.min(spawnIdx + 4, targetRoute.points.length - 1)];
     setViewMode('street');
     setNavigatorOpen(false);
     setSelectedBuilding(null);
@@ -818,7 +837,7 @@ export function CampusMap({
       preserveDirection: false,
       speed: 4.0,
     });
-  }, [activeRoute, startBuilding, streetEyeHeight]);
+  }, [activeRoute, activeTransitItinerary, startBuilding, streetEyeHeight]);
 
   // Jump straight to Street View on the nearest road facing a specific building
   const handleJumpToStreet = useCallback(
@@ -1019,6 +1038,7 @@ export function CampusMap({
                 navDestinationPosition={navDestinationPosition}
                 navDestinationLabel={navDestinationLabel}
                 activeRoute={activeRoute}
+                transitItinerary={activeTransitItinerary}
                 transitVisible={transitOpen || transitVehicles.length > 0}
                 transitShowStops={transitShowStops}
                 transitFilter={transitFilter}
@@ -1050,8 +1070,8 @@ export function CampusMap({
 
       {/* Active map-pick banner */}
       {isPickingStartOnMap && (
-        <div className="fixed left-1/2 top-4 z-40 -translate-x-1/2 rounded-full border border-sky-400/60 bg-slate-900/95 px-4 py-1.5 text-xs font-semibold text-sky-200 shadow-xl backdrop-blur-md">
-          Click any ground or road spot to set your starting point
+        <div className="fixed left-1/2 top-4 z-40 -translate-x-1/2 rounded-lg border border-white/15 bg-[#0B0F17]/95 px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] shadow-xl backdrop-blur-md">
+          Click any road or ground spot to set starting point
         </div>
       )}
 
@@ -1071,7 +1091,7 @@ export function CampusMap({
             labelMode={labelMode}
             labeledCount={combinedSearchable.length}
             navigatorOpen={navigatorOpen}
-            hasActiveRoute={Boolean(activeRoute)}
+            hasActiveRoute={Boolean(activeRoute || activeTransitItinerary)}
             transitOpen={transitOpen}
             transitCount={transitVehicles.length}
             stopsVisible={transitShowStops}
@@ -1108,6 +1128,7 @@ export function CampusMap({
             travelMode={travelMode}
             walkRoute={walkRoute}
             cycleRoute={cycleRoute}
+            transitItinerary={transitItinerary}
             startBuilding={startBuilding}
             startCustomPoint={startCustomPoint ? { label: startCustomPoint.label } : null}
             destinationBuilding={destinationBuilding}
