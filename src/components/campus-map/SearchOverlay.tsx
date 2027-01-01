@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Building2, Search, X } from 'lucide-react';
-import { formatHeight, formatLevels } from './metadata';
 import type { ResolvedBuilding } from './types';
 
 interface SearchOverlayProps {
@@ -190,17 +189,6 @@ export function SearchOverlay({
                   >
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-xs font-medium">{building.name}</div>
-                      {(building.height !== null || building.levels !== null) && (
-                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] tabular-nums text-[#94A3B8]">
-                          <span>{formatHeight(building.height)}</span>
-                          {building.levels !== null && (
-                            <>
-                              <span className="text-white/20">·</span>
-                              <span>{formatLevels(building.levels)}</span>
-                            </>
-                          )}
-                        </div>
-                      )}
                     </div>
                     <span className="shrink-0 rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[#94A3B8]">
                       {building.category}

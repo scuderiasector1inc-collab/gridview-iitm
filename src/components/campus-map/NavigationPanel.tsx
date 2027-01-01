@@ -4,12 +4,12 @@ import {
   Bike,
   Bus,
   Crosshair,
-  Eye,
   Flag,
   Footprints,
   Loader2,
   LocateFixed,
   MapPin,
+  Navigation,
   X,
 } from 'lucide-react';
 import type { RouteResult } from './navigation';
@@ -38,7 +38,7 @@ interface NavigationPanelProps {
   onSelectDestination: (building: ResolvedBuilding | null) => void;
   onSwap: () => void;
   onClearRoute: () => void;
-  onWalkRouteInStreetView: () => void;
+  onStartNavigation: () => void;
 }
 
 /**
@@ -68,7 +68,7 @@ export function NavigationPanel({
   onSelectDestination,
   onSwap,
   onClearRoute,
-  onWalkRouteInStreetView,
+  onStartNavigation,
 }: NavigationPanelProps) {
   const [startQuery, setStartQuery] = useState('');
   const [destQuery, setDestQuery] = useState('');
@@ -431,11 +431,11 @@ export function NavigationPanel({
           <div className="mt-3 flex gap-1.5">
             <button
               type="button"
-              onClick={onWalkRouteInStreetView}
+              onClick={onStartNavigation}
               className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0B0F17] transition-opacity hover:opacity-90 cursor-pointer"
             >
-              <Eye size={14} strokeWidth={1.75} />
-              <span>Preview Street View</span>
+              <Navigation size={14} strokeWidth={1.75} />
+              <span>Start</span>
             </button>
             <button
               type="button"
@@ -488,11 +488,11 @@ export function NavigationPanel({
           <div className="mt-3 flex gap-1.5">
             <button
               type="button"
-              onClick={onWalkRouteInStreetView}
+              onClick={onStartNavigation}
               className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0B0F17] transition-opacity hover:opacity-90 cursor-pointer"
             >
-              <Eye size={14} strokeWidth={1.75} />
-              <span>{travelMode === 'cycle' ? 'Preview Ride' : 'Walk Route'}</span>
+              <Navigation size={14} strokeWidth={1.75} />
+              <span>Start</span>
             </button>
             <button
               type="button"

@@ -744,6 +744,46 @@ export function CampusMap({
     [startBuilding, startCustomPoint, searchableBuildings]
   );
 
+  // Focus top-down aerial view directly on the starting point / user's location (Google Maps style)
+  const focusTopViewOnPoint = useCallback(
+    (origin: THREE.Vector3, lookToward?: THREE.Vector3 | null) => {
+      const metrics = metricsRef.current;
+      if (!metrics) return;
+
+      let dirX = 0;
+      let dirZ = -1;
+      if (lookToward) {
+        const dx = lookToward.x - origin.x;
+        const dz = lookToward.z - origin.z;
+        const len = Math.hypot(dx, dz);
+        if (len > 1) {
+          dirX = dx / len;
+          dirZ = dz / len;
+        }
+      }
+
+      const backOffset = 75;
+      const height = 210;
+      setViewMode('aerial');
+      setCameraGoal({
+        token: nextToken(),
+        position: new THREE.Vector3(
+          origin.x - dirX * backOffset,
+          metrics.groundY + height,
+          origin.z - dirZ * backOffset
+        ),
+        target: new THREE.Vector3(
+          origin.x + dirX * 20,
+          metrics.groundY + 2,
+          origin.z + dirZ * 20
+        ),
+        preserveDirection: false,
+        speed: 4.2,
+      });
+    },
+    []
+  );
+
   // Request live GPS via Browser Geolocation API
   const handleUseGPS = useCallback(async () => {
     const metrics = metricsRef.current;
@@ -761,26 +801,13 @@ export function CampusMap({
       setStartCustomPoint({ position: res.position, label: 'My GPS' });
       setGpsMessage(`Located on campus (±${res.accuracyMeters}m accuracy).`);
       setGpsTone('success');
-
-      if (!destinationBuilding) {
-        setCameraGoal({
-          token: nextToken(),
-          position: new THREE.Vector3(
-            res.position.x + 80,
-            metrics.groundY + 95,
-            res.position.z + 110
-          ),
-          target: res.position.clone(),
-          preserveDirection: false,
-          speed: 4,
-        });
-      }
+      focusTopViewOnPoint(res.position, destinationBuilding?.center ?? null);
       return;
     }
 
     setGpsMessage(res.message);
     setGpsTone('warning');
-  }, [destinationBuilding]);
+  }, [destinationBuilding, focusTopViewOnPoint]);
 
   // Swap start & destination buildings
   const handleSwapRoute = useCallback(() => {
@@ -801,43 +828,31 @@ export function CampusMap({
     setGpsMessage(null);
   }, []);
 
-  // Enter Street View outside the start building footprint on the road facing the path
-  const handleWalkRouteInStreetView = useCallback(() => {
-    const targetRoute = activeRoute ?? activeTransitItinerary?.walkToStop ?? activeTransitItinerary?.busRide ?? null;
-    if (!targetRoute || !metricsRef.current || targetRoute.points.length < 2) return;
+  // Start navigation in top-down view focused on the starting point / user's location (NO auto Street View)
+  const handleStartNavigation = useCallback(() => {
+    const startPos = startCustomPoint?.position ?? startBuilding?.center ?? null;
+    if (!startPos || !metricsRef.current) return;
 
-    // Pick the first route point safely outside the start building's bounding box
-    const expandedStartBox = startBuilding
-      ? startBuilding.box.clone().expandByScalar(10)
-      : null;
+    const targetRoute =
+      activeRoute ?? activeTransitItinerary?.walkToStop ?? activeTransitItinerary?.busRide ?? null;
+    const lookToward =
+      targetRoute && targetRoute.points.length >= 2
+        ? targetRoute.points[Math.min(5, targetRoute.points.length - 1)]
+        : destinationBuilding?.center ?? null;
 
-    let spawnIdx = 0;
-    if (expandedStartBox) {
-      for (let i = 0; i < targetRoute.points.length - 1; i++) {
-        const p = targetRoute.points[i];
-        const testPt = new THREE.Vector3(p.x, startBuilding!.center.y, p.z);
-        if (!expandedStartBox.containsPoint(testPt)) {
-          spawnIdx = i;
-          break;
-        }
-      }
-    } else {
-      spawnIdx = Math.min(1, targetRoute.points.length - 2);
-    }
-
-    const p0 = targetRoute.points[spawnIdx];
-    const p1 = targetRoute.points[Math.min(spawnIdx + 4, targetRoute.points.length - 1)];
-    setViewMode('street');
     setNavigatorOpen(false);
     setSelectedBuilding(null);
-    setCameraGoal({
-      token: nextToken(),
-      position: new THREE.Vector3(p0.x, metricsRef.current.groundY + streetEyeHeight, p0.z),
-      target: new THREE.Vector3(p1.x, metricsRef.current.groundY + streetEyeHeight + 1.0, p1.z),
-      preserveDirection: false,
-      speed: 4.0,
-    });
-  }, [activeRoute, activeTransitItinerary, startBuilding, streetEyeHeight]);
+    setSelectedOfficialStop(null);
+    setSelectedExtraLandmark(null);
+    focusTopViewOnPoint(startPos, lookToward);
+  }, [
+    startCustomPoint,
+    startBuilding,
+    activeRoute,
+    activeTransitItinerary,
+    destinationBuilding,
+    focusTopViewOnPoint,
+  ]);
 
   // Jump straight to Street View on the nearest road facing a specific building
   const handleJumpToStreet = useCallback(
@@ -1100,7 +1115,16 @@ export function CampusMap({
             onToggleNavigator={() => {
               setNavigatorOpen((v) => {
                 const next = !v;
-                if (next) setTransitOpen(false);
+                if (next) {
+                  setTransitOpen(false);
+                  const focusOrigin = startCustomPoint?.position ?? startBuilding?.center ?? null;
+                  if (focusOrigin) {
+                    focusTopViewOnPoint(focusOrigin, destinationBuilding?.center ?? null);
+                  } else if (viewMode === 'street' && metricsRef.current) {
+                    setViewMode('aerial');
+                    setCameraGoal(getAerialOverviewGoal(metricsRef.current, nextToken()));
+                  }
+                }
                 return next;
               });
             }}
@@ -1151,7 +1175,7 @@ export function CampusMap({
             onSelectDestination={setDestinationBuilding}
             onSwap={handleSwapRoute}
             onClearRoute={handleClearRoute}
-            onWalkRouteInStreetView={handleWalkRouteInStreetView}
+            onStartNavigation={handleStartNavigation}
           />
 
           <TransitPanel

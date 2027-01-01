@@ -1,5 +1,4 @@
-import { ArrowUpFromLine, Crosshair, Eye, Layers3, Navigation, X } from 'lucide-react';
-import { formatHeight, formatLevels } from './metadata';
+import { Crosshair, Eye, Navigation, X } from 'lucide-react';
 import type { ResolvedBuilding, ViewMode } from './types';
 
 interface BuildingInfoCardProps {
@@ -46,29 +45,7 @@ export function BuildingInfoCard({
         </button>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-1.5">
-        <div className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2">
-          <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-[#94A3B8]">
-            <ArrowUpFromLine size={12} strokeWidth={1.75} />
-            <span>Height</span>
-          </div>
-          <div className="mt-1 tabular-nums text-sm font-medium text-[#F8FAFC]">
-            {formatHeight(building.height)}
-          </div>
-        </div>
-
-        <div className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2">
-          <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-[#94A3B8]">
-            <Layers3 size={12} strokeWidth={1.75} />
-            <span>Floors</span>
-          </div>
-          <div className="mt-1 tabular-nums text-sm font-medium text-[#F8FAFC]">
-            {building.levels !== null ? formatLevels(building.levels) : '—'}
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-3 flex items-center gap-1.5">
+      <div className="mt-3.5 flex items-center gap-1.5">
         <button
           type="button"
           onClick={() => onFocus(building)}
